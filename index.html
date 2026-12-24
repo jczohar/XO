@@ -28,7 +28,8 @@ body[data-world="desert"] #scene{background:linear-gradient(180deg,#ffd9a0,#f4a2
 body[data-world="snow"] .particle,body[data-world="space"] .particle{animation-name:fall}
 @keyframes fall{from{transform:translateY(-6dvh) translateX(0)}to{transform:translateY(108dvh) translateX(-4vw)}}
 /* floating creatures / props: touch + drag */
-.prop{position:absolute;z-index:3;font-size:clamp(34px,9vw,54px);cursor:grab;user-select:none;touch-action:none;
+#props{position:fixed;inset:0;z-index:3;pointer-events:none}
+.prop{position:absolute;z-index:3;pointer-events:auto;font-size:clamp(34px,9vw,54px);cursor:grab;user-select:none;touch-action:none;
  filter:drop-shadow(0 8px 10px #0009);animation:bob 3.4s ease-in-out infinite;will-change:transform,left,top}
 .prop:active{cursor:grabbing}
 .prop.spin{animation:propSpin .7s ease}
@@ -57,7 +58,7 @@ body[data-world="snow"] .particle,body[data-world="space"] .particle{animation-n
 #charBubble::after{content:"";position:absolute;bottom:-7px;inset-inline-start:26px;border:8px solid transparent;border-top-color:#fffffff2;border-bottom:0}
 /* ---------- layout: free screen, big board ---------- */
 .wrap{position:relative;z-index:5;max-width:620px;margin:0 auto;padding:8px 10px 96px}
-.topbar{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.topbar{display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap;position:relative;z-index:6}
 .topbar h1{font-size:21px;margin:0;text-shadow:0 2px 10px #000a;white-space:nowrap}
 .topbar .sp{flex:1}
 button{border:0;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;background:#00000055;color:#fff;cursor:pointer;
@@ -65,7 +66,7 @@ button{border:0;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:
 button.on{background:#ffb703;color:#231900;box-shadow:0 4px 12px #0007}
 button:disabled{opacity:.35}
 button:active{transform:scale(.95)}
-#settingsBtn{background:#ffb703;color:#231900;font-size:16px;padding:10px 18px}
+#settingsBtn{background:#ffb703;color:#231900;font-size:16px;padding:10px 18px;position:relative;z-index:7;pointer-events:auto}
 #worldName{text-align:center;font-size:13px;font-weight:700;opacity:.95;text-shadow:0 1px 6px #000;margin-top:2px}
 #status{text-align:center;font-size:20px;font-weight:800;min-height:30px;margin:8px 0 6px;text-shadow:0 2px 10px #000c}
 #board{display:grid;gap:7px;width:min(97vw,560px,64dvh);margin:0 auto;perspective:900px}
@@ -89,16 +90,17 @@ button:active{transform:scale(.95)}
 .chatRow input{flex:1;min-width:140px;border:0;border-radius:999px;padding:9px 14px;font-size:16px}
 .quick{font-size:13px;padding:6px 10px}
 /* ---------- settings drawer ---------- */
-#backdrop{position:fixed;inset:0;z-index:8;background:#000a;opacity:0;pointer-events:none;transition:opacity .25s}
-#backdrop.open{opacity:1;pointer-events:auto}
-#settings{position:fixed;z-index:9;top:0;bottom:0;inset-inline-end:0;width:min(88vw,360px);overflow-y:auto;
- background:linear-gradient(180deg,#141c3fee,#0b1026f5);box-shadow:-12px 0 34px #000a;padding:16px 16px 40px;
- transform:translateX(-110%);transition:transform .3s ease}
-html[dir="rtl"] #settings{transform:translateX(-110%)}
-#settings.open{transform:translateX(0)}
+#backdrop{position:fixed;inset:0;z-index:9990;background:#000a;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s}
+#backdrop.open{opacity:1;visibility:visible;pointer-events:auto}
+#settings{position:fixed;z-index:9991;top:0;bottom:0;right:0;left:auto;width:min(92vw,380px);overflow-y:auto;-webkit-overflow-scrolling:touch;
+ background:linear-gradient(180deg,#141c3f,#0b1026);box-shadow:-12px 0 34px #000a;padding:16px 16px 48px;
+ transform:translateX(110%);visibility:hidden;transition:transform .3s ease,visibility .3s}
+#settings.open{transform:translateX(0);visibility:visible}
+body.settings-open{overflow:hidden}
+body.settings-open .prop,body.settings-open #character{pointer-events:none!important}
 #settings h2{margin:2px 0 4px;font-size:22px}
 #settings h3{margin:18px 0 6px;font-size:15px;color:#ffd166}
-#closeSettings{position:absolute;top:12px;inset-inline-end:12px;background:#ff4757;color:#fff;font-size:16px;padding:8px 14px}
+#closeSettings{position:sticky;float:left;top:0;z-index:2;background:#ff4757;color:#fff;font-size:16px;padding:8px 14px}
 .setRow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .setRow button{flex:1;padding:11px 8px;font-size:15px;white-space:nowrap}
 .setRow input{flex:1;min-width:120px;border:0;border-radius:999px;padding:11px 14px;font-size:16px;text-align:center}
@@ -106,6 +108,13 @@ html[dir="rtl"] #settings{transform:translateX(-110%)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:5px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
 .hint{font-size:13px;opacity:.85;line-height:1.5}
+.help{background:#ffffff14;border:1px solid #ffffff2e;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.65}
+.help ol{margin:4px 0;padding-inline-start:20px}
+#scoreLine{text-align:center;font-weight:800;font-size:15px;text-shadow:0 1px 6px #000;min-height:22px}
+#timerWrap{width:min(97vw,560px);height:8px;margin:4px auto 0;background:#00000055;border-radius:99px;overflow:hidden}
+#timerBar{height:100%;width:100%;background:linear-gradient(90deg,#ff4757,#ffb703,#2ed573);transition:width .2s linear}
+#trophy{position:fixed;z-index:9992;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#trophy .card{background:#141c3fee;border:3px solid #ffb703;border-radius:24px;padding:26px 34px;text-align:center;font-size:26px;font-weight:900;box-shadow:0 24px 60px #000c;animation:winPulse .5s ease infinite alternate}
 /* ---------- aquarium ---------- */
 #tank{position:relative;height:66dvh;border-radius:20px;overflow:hidden;touch-action:none;
  background:linear-gradient(180deg,#a8e6f7,#2a9fd8 40%,#0b5f8c 78%,#063d5c);
@@ -138,6 +147,8 @@ td,th{padding:5px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
 
  <div id="game">
   <div id="status"></div>
+  <div id="scoreLine"></div>
+  <div id="timerWrap" class="hidden"><div id="timerBar"></div></div>
   <div id="board"></div>
   <div class="actionRow">
    <button id="newBtn">סיבוב חדש</button>
@@ -148,6 +159,7 @@ td,th{padding:5px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
    <div id="chatlog"></div>
    <div class="chatRow">
     <input id="chatInput" placeholder="הודעה ליריב…" maxlength="200">
+    <button id="voiceBtn" class="hidden" title="הכתבה קולית">🎤</button>
     <button id="chatSend">שלח</button>
    </div>
    <div class="chatRow">
@@ -171,6 +183,7 @@ td,th{padding:5px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
  </div>
 </div>
 
+<div id="trophy" class="hidden"><div class="card">🏆<br><span id="trophyText"></span></div></div>
 <div id="backdrop"></div>
 <aside id="settings" aria-label="הגדרות">
  <button id="closeSettings">סגור ✕</button>
@@ -214,6 +227,7 @@ td,th{padding:5px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
    <button id="joinBtn">הצטרף</button>
   </div>
   <div id="roomInfo"></div>
+  <div class="setRow" style="margin-top:6px"><button id="shareBtn" class="hidden">📤 שתף הזמנה לחבר</button></div>
   <div class="hint">המארח פותח חדר ושולח את הקוד לחבר. שניכם משחקים מאותו קישור, והצ'אט מופיע מתחת ללוח.</div>
  </div>
 
@@ -227,6 +241,39 @@ td,th{padding:5px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
  </div>
  <div class="hint" id="installHint">באנדרואיד: תפריט Chrome ⋮ ← התקנת אפליקציה. באייפון: Safari ← שיתוף ← הוספה למסך הבית.</div>
 
+ <h3>👥 איך מזמינים חבר למשחק?</h3>
+ <div class="help"><ol>
+  <li>בחר למעלה <b>אונליין עם חבר</b> וכתוב את שמך.</li>
+  <li>לחץ <b>פתח חדר</b> — תקבל קוד בן 4 תווים.</li>
+  <li>לחץ <b>📤 שתף הזמנה לחבר</b> ושלח ב־WhatsApp, או שלח לו את הקוד והקישור למשחק.</li>
+  <li>החבר פותח את הקישור, נכנס להגדרות ⚙️, בוחר <b>אונליין עם חבר</b>, מקליד את הקוד ולוחץ <b>הצטרף</b>.</li>
+  <li>שניכם חייבים להיות באותו קישור, והמארח נשאר במשחק עד הסוף.</li>
+ </ol></div>
+
+ <h3>💬 איך מדברים תוך כדי משחק?</h3>
+ <div class="help">
+  כשמחוברים אונליין מופיע צ'אט מתחת ללוח: כתוב הודעה ולחץ <b>שלח</b>, או לחץ משפט מהיר כמו "מהלך יפה! 👏".
+  אם מופיע כפתור 🎤 אפשר להכתיב בקול בעברית. הצ'אט פרטי לשני המתחרים בלבד.
+ </div>
+
+ <h3>🏆 אליפות ואתגר יומי</h3>
+ <div class="help" id="dailyBox"></div>
+ <div class="setRow" style="margin-top:6px">
+  <button id="champReset">איפוס אליפות (ראשון ל־3)</button>
+ </div>
+
+ <h3>⚡ אפשרויות משחק</h3>
+ <div class="setRow">
+  <button id="fastBtn">⏱️ מצב מהיר: כבוי</button>
+ </div>
+ <div class="hint">במצב מהיר יש 15 שניות למהלך. נגמר הזמן? המחשב בוחר מהלך אקראי במקומך.</div>
+ <h3>🎵 צלילי משחק</h3>
+ <div class="setRow" id="themeRow">
+  <button data-theme="classic" class="on">קלאסי</button>
+  <button data-theme="arcade">ארקייד</button>
+  <button data-theme="soft">רך</button>
+ </div>
+
  <h3>המאזן שלי מול כל יריב</h3>
  <table><thead><tr><th>יריב</th><th>ניצחונות</th><th>הפסדים</th><th>תיקו</th></tr></thead>
  <tbody id="records"></tbody></table>
@@ -238,6 +285,8 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let mode="cpu", size=5, run=4, diff="medium", mySym="X", sound=true;
 let board=[], turn="X", over=false, history=[], opponent="מחשב בינוני", streak=0;
 let peer=null, conn=null, isHost=false, onlineReady=false, oppName="חבר";
+let soundTheme="classic", fastMode=false, hintsLeft=3, currentCode="";
+let champ={me:0,opp:0};
 const records=JSON.parse(localStorage.getItem("xo-records")||"{}");
 function saveRecords(){localStorage.setItem("xo-records",JSON.stringify(records));renderRecords();}
 function renderRecords(){
@@ -249,7 +298,9 @@ function renderRecords(){
 function beep(f=600,d=.12){ if(!sound)return; try{
   const ctx=beep.ctx||(beep.ctx=new (window.AudioContext||window.webkitAudioContext)());
   if(ctx.state==="suspended")ctx.resume();
-  const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.type="sine";
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.frequency.value=f*(soundTheme==="arcade"?1.5:soundTheme==="soft"?.75:1);
+  o.type=soundTheme==="arcade"?"square":soundTheme==="soft"?"triangle":"sine";
   g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);
   o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+d);}catch(e){} }
 function jingle(notes){notes.forEach((f,i)=>setTimeout(()=>beep(f,.22),i*140));}
@@ -334,10 +385,13 @@ WORLDS.forEach(w=>{const b=document.createElement("button");
 /* ================= settings drawer ================= */
 function openSettings(open){
   $("#settings").classList.toggle("open",open);
-  $("#backdrop").classList.toggle("open",open);}
-$("#settingsBtn").onclick=()=>openSettings(true);
-$("#closeSettings").onclick=()=>openSettings(false);
-$("#backdrop").onclick=()=>openSettings(false);
+  $("#backdrop").classList.toggle("open",open);
+  document.body.classList.toggle("settings-open",open);
+  if(open){beep(740,.08);$("#settings").scrollTop=0;}}
+$("#settingsBtn").addEventListener("click",e=>{e.stopPropagation();openSettings(true);});
+$("#closeSettings").addEventListener("click",()=>openSettings(false));
+$("#backdrop").addEventListener("click",()=>openSettings(false));
+addEventListener("keydown",e=>{if(e.key==="Escape")openSettings(false);});
 
 /* ================= game logic ================= */
 function lines(){const L=[];const idx=(r,c)=>r*size+c;
@@ -348,13 +402,37 @@ function lines(){const L=[];const idx=(r,c)=>r*size+c;
   return L;}
 let LINES=lines();
 function winner(b){for(const L of LINES){const v=b[L[0]];if(v&&L.every(i=>b[i]===v))return{w:v,line:L};}return null;}
+function renderScore(){
+  $("#scoreLine").textContent=`🏆 אליפות ראשון ל־3: אני ${champ.me} · יריב ${champ.opp}`+(streak>1?` · 🔥 רצף ${streak}`:"");}
+const DAILY=[
+ {id:"win",text:"נצח משחק אחד היום 🏆"},
+ {id:"high",text:"נצח את המחשב ברמה גבוהה 🤖"},
+ {id:"streak2",text:"השג רצף של 2 ניצחונות 🔥"},
+ {id:"online",text:"שחק משחק אונליין מול חבר 👥"},
+ {id:"big",text:"נצח בלוח 6×6 עם חמישייה 🎯"}];
+function dailyToday(){
+  const d=new Date(),key=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+  const seed=[...key].reduce((a,c)=>a+c.charCodeAt(0),0);
+  return {key,challenge:DAILY[seed%DAILY.length],
+          done:localStorage.getItem("xo-daily-done")===key};}
+function renderDaily(){
+  const {challenge,done}=dailyToday();
+  $("#dailyBox").innerHTML=done?`✅ האתגר היומי הושלם: ${challenge.text}`
+                               :`🎯 האתגר היומי: <b>${challenge.text}</b>`;}
+function checkDaily(kind){
+  const {key,challenge,done}=dailyToday();if(done)return;
+  const ok=(challenge.id==="win"&&kind==="win")||(challenge.id==="high"&&kind==="high")
+        ||(challenge.id==="streak2"&&streak>=2)||(challenge.id==="online"&&kind==="online")
+        ||(challenge.id==="big"&&kind==="win"&&size===6&&run===5);
+  if(ok){localStorage.setItem("xo-daily-done",key);renderDaily();
+    say("האתגר היומי הושלם! 🎯🏆");jingle([784,988,1175,1568]);}}
 function reset(send=true){
-  LINES=lines();board=Array(size*size).fill("");turn="X";over=false;history=[];
+  LINES=lines();board=Array(size*size).fill("");turn="X";over=false;history=[];hintsLeft=3;renderScore();
   opponent = mode==="cpu" ? (diff==="high"?"מחשב גבוה":"מחשב בינוני")
            : mode==="online" ? oppName : "שחקן שני במכשיר";
   draw();status();
   if(send&&mode==="online"&&conn&&conn.open)conn.send({t:"reset",size,run});
-  if(mode==="cpu"&&mySym==="O")setTimeout(cpuMove,450);
+  if(mode==="cpu"&&mySym==="O")setTimeout(cpuMove,450);startTimer();
 }
 function status(msg){
   if(msg){$("#status").textContent=msg;return;}
@@ -384,12 +462,18 @@ function finish(res){
   const rec=records[opponent]||(records[opponent]={w:0,l:0,d:0});
   if(!res){rec.d++;streak=0;status("תיקו! 🤝");say("תיקו מכובד 🤝");beep(440,.25);}
   else if(mode==="local"){status(`${res.w} ניצח! 🏆`);say(`${res.w} אלוף! 🏆`);jingle([660,880,1100]);}
-  else if(res.w===mySym){rec.w++;streak++;
+  else if(res.w===mySym){rec.w++;streak++;champ.me++;
+    checkDaily("win");if(mode==="cpu"&&diff==="high")checkDaily("high");
+    if(mode==="online")checkDaily("online");checkDaily("streak");
     status(`ניצחת! 🏆${streak>1?" 🔥 רצף "+streak:""}`);
     say(streak>1?`רצף ניצחונות ${streak}! 🔥`:"ניצחון! כל הכבוד 🏆");
     jingle([660,880,1100,1320]);confetti();}
-  else{rec.l++;streak=0;status("היריב ניצח");say("לא נורא, סיבוב חדש!");beep(220,.35);}
-  saveRecords();draw(res?res.line:[]);
+  else{rec.l++;streak=0;champ.opp++;status("היריב ניצח");say("לא נורא, סיבוב חדש!");beep(220,.35);}
+  saveRecords();draw(res?res.line:[]);renderScore();stopTimer();
+  if(champ.me>=3||champ.opp>=3){
+    $("#trophyText").textContent=champ.me>=3?"אלוף האליפות! 🏆":"היריב לקח את האליפות";
+    $("#trophy").classList.remove("hidden");confetti();jingle([660,880,1100,1320,1760]);
+    setTimeout(()=>{$("#trophy").classList.add("hidden");champ={me:0,opp:0};renderScore();},3400);}
 }
 function confetti(){
   for(let i=0;i<36;i++){const p=document.createElement("div");p.className="particle";
@@ -398,12 +482,24 @@ function confetti(){
     p.style.animationDuration=(2.4+Math.random()*2)+"s";p.style.zIndex=7;
     $("#scene").appendChild(p);setTimeout(()=>p.remove(),5000);}
 }
+let timerInt=null;
+function stopTimer(){clearInterval(timerInt);timerInt=null;$("#timerWrap").classList.add("hidden");}
+function startTimer(){
+  stopTimer();if(!fastMode||over)return;
+  const myTurn=mode==="local"||turn===mySym;
+  if(!myTurn||(mode==="online"&&!onlineReady))return;
+  let left=150;$("#timerWrap").classList.remove("hidden");$("#timerBar").style.width="100%";
+  timerInt=setInterval(()=>{left--;$("#timerBar").style.width=(left/1.5)+"%";
+    if(left===30)beep(1200,.12);
+    if(left<=0){stopTimer();say("נגמר הזמן! ⏱️");
+      const empty=board.map((v,i)=>v?"":i).filter(v=>v!=="");
+      if(empty.length&&!over)play(empty[Math.floor(Math.random()*empty.length)]);}},100);}
 function place(i,sym){
   board[i]=sym;history.push(i);beep(sym==="X"?700:520,.1);
   const res=winner(board);
   if(res)return finish(res);
   if(board.every(Boolean))return finish(null);
-  turn=sym==="X"?"O":"X";draw();status();
+  turn=sym==="X"?"O":"X";draw();status();startTimer();
 }
 function play(i,remote=false){
   if(over||board[i])return;
@@ -456,7 +552,8 @@ $("#hostBtn").onclick=()=>{
   const code=Math.random().toString(36).slice(2,6).toUpperCase();
   isHost=true;mySym="X";syncButtons();
   peer=new Peer("zohar-xo-"+code);
-  peer.on("open",()=>{$("#roomInfo").textContent=`קוד החדר שלך: ${code} — שלח אותו לחבר`;});
+  peer.on("open",()=>{currentCode=code;$("#shareBtn").classList.remove("hidden");
+    $("#roomInfo").textContent=`קוד החדר שלך: ${code} — שלח אותו לחבר`;});
   peer.on("connection",setupConn);
   peer.on("error",e=>{$("#roomInfo").textContent="שגיאת חיבור: "+e.type;});
 };
@@ -467,6 +564,21 @@ $("#joinBtn").onclick=()=>{
   peer.on("open",()=>setupConn(peer.connect("zohar-xo-"+code,{reliable:true})));
   peer.on("error",()=>{$("#roomInfo").textContent="לא נמצא חדר עם הקוד הזה";});
 };
+$("#shareBtn").onclick=async()=>{
+  const link=location.origin+location.pathname+"?room="+currentCode;
+  const text=`בוא נשחק X O! 🎲 פתח את הקישור, היכנס להגדרות ⚙️ ← אונליין עם חבר ← הקלד קוד ${currentCode} ולחץ הצטרף.\n${link}`;
+  try{if(navigator.share)await navigator.share({title:"משחק X O",text,url:link});
+      else{await navigator.clipboard.writeText(text);say("ההזמנה הועתקה 📤");}}
+  catch(e){}};
+(function(){const q=new URLSearchParams(location.search).get("room");
+  if(q){$("#joinCode").value=q.toUpperCase();
+    say("קיבלת הזמנה! פתח הגדרות ⚙️ והצטרף 👥");}})();
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){$("#voiceBtn").classList.remove("hidden");
+  $("#voiceBtn").onclick=()=>{const r=new SR();r.lang="he-IL";r.interimResults=false;
+    say("מקשיב… דבר עכשיו 🎤");
+    r.onresult=e=>{const t=e.results[0][0].transcript;$("#chatInput").value=t;sendChat(t);};
+    r.onerror=()=>say("לא שמעתי, נסה שוב 🎤");r.start();};}
 function addChat(who,text){
   const d=document.createElement("div");
   d.innerHTML=`<b></b> <span></span>`;
@@ -507,12 +619,22 @@ $("#undoBtn").onclick=()=>{if(mode==="online")return;
   const n=mode==="cpu"?2:1;for(let k=0;k<n&&history.length;k++)board[history.pop()]="";
   over=false;turn=history.length%2?"O":"X";draw();status();};
 $("#hintBtn").onclick=()=>{if(over)return;
+  if(hintsLeft<=0){say("נגמרו הרמזים לסיבוב הזה 💡");return;}hintsLeft--;
   const empty=board.map((v,i)=>v?"":i).filter(v=>v!=="");
   const best=empty.sort((a,b)=>scoreMove(board,b,turn)-scoreMove(board,a,turn))[0];
   const cell=$("#board").children[best];cell.style.outline="5px solid #ffb703";
-  say("הרמז מסומן בצהוב 💡");
+  say(`הרמז מסומן בצהוב 💡 (נשארו ${hintsLeft})`);
   setTimeout(()=>cell.style.outline="",1300);};
 $("#soundBtn").onclick=e=>{sound=!sound;e.target.textContent=sound?"🔊 צליל":"🔇 שקט";};
+
+$("#fastBtn").onclick=e=>{fastMode=!fastMode;
+  e.target.textContent=fastMode?"⏱️ מצב מהיר: פעיל (15 שניות)":"⏱️ מצב מהיר: כבוי";
+  e.target.classList.toggle("on",fastMode);startTimer();};
+$$("#themeRow [data-theme]").forEach(b=>b.onclick=()=>{
+  soundTheme=b.dataset.theme;
+  $$("#themeRow [data-theme]").forEach(x=>x.classList.toggle("on",x===b));
+  jingle([523,659,784]);});
+$("#champReset").onclick=()=>{champ={me:0,opp:0};renderScore();say("אליפות חדשה! ראשון ל־3 🏆");};
 
 /* ================= aquarium ================= */
 const CREATURES=[["🐠","נמו"],["🐟","דורי"],["🐡","נפוחון"],["🐙","תמנון"],["🦑","דיונון"],
@@ -576,7 +698,7 @@ if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch((
 
 /* ================= start ================= */
 setWorld(world,false);
-renderRecords();syncButtons();reset(false);
+renderRecords();renderDaily();syncButtons();reset(false);
 say("שלום! גע ביצורים הצפים, 🎲 לעולם חדש");
 </script>
 </body>
