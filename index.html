@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>משחק X O — גרסת ZOHAR</title>
+<meta name="theme-color" content="#0b1026">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:linear-gradient(180deg,#0b1026,#1b2a6b 60%,#0e3a5c);color:#fff;min-height:100dvh}
+.wrap{max-width:560px;margin:0 auto;padding:10px 12px 90px}
+h1{font-size:26px;margin:6px 0 2px;text-align:center}
+.sub{text-align:center;opacity:.85;font-size:13px;margin-bottom:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+button{border:0;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600;background:#ffffff22;color:#fff;cursor:pointer}
+button.on{background:#ffb703;color:#231900}
+button:active{transform:scale(.96)}
+#status{text-align:center;font-size:18px;font-weight:700;min-height:26px;margin:6px 0}
+#board{display:grid;gap:6px;width:min(94vw,520px);margin:0 auto}
+.cell{aspect-ratio:1;border-radius:14px;background:#ffffff1c;font-size:clamp(28px,9vw,54px);font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:inset 0 0 0 2px #ffffff2a}
+.cell.x{color:#4cc9f0}.cell.o{color:#ff70a6}
+.cell.win{background:#ffb703;color:#231900}
+.panel{background:#ffffff14;border-radius:16px;padding:10px;margin:10px 0}
+input{border:0;border-radius:999px;padding:9px 14px;font-size:16px;width:130px;text-align:center}
+#chatlog{max-height:150px;overflow:auto;font-size:15px;line-height:1.5}
+#chatlog b{color:#ffd166}
+.hidden{display:none}
+#tank{position:relative;height:62dvh;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#7fd8f7,#1d7fb8 55%,#0b4f7c);touch-action:none}
+.fish{position:absolute;font-size:44px;cursor:grab;user-select:none;transition:transform .15s;filter:drop-shadow(0 4px 6px #0006)}
+.bubble{position:absolute;border-radius:50%;background:#ffffff55;animation:up 4s linear infinite}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(-70dvh)}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:4px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
+.big{font-size:17px;padding:12px 20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>משחק X O</h1>
+<div class="sub">גרסת ZOHAR · לוח ורצף מנצח לבחירה · אונליין עם חברים</div>
+
+<div class="row" id="modes">
+<button data-mode="cpu" class="on">מול המחשב</button>
+<button data-mode="online">אונליין עם חבר</button>
+<button data-mode="local">שניים במכשיר</button>
+<button id="aqBtn">🐠 אקווריום</button>
+<button id="installBtn" class="hidden">📲 התקנה</button>
+</div>
+
+<div id="game">
+<div class="row">
+<span>לוח:</span>
+<button data-size="4">4×4</button><button data-size="5" class="on">5×5</button><button data-size="6">6×6</button>
+<span>רצף:</span>
+<button data-run="3">3</button><button data-run="4" class="on">4</button><button data-run="5">5</button>
+</div>
+<div class="row" id="diffRow">
+<span>רמה:</span>
+<button data-diff="medium" class="on">בינוני</button><button data-diff="high">גבוה</button>
+<span>אני:</span>
+<button data-sym="X" class="on">X</button><button data-sym="O">O</button>
+</div>
+
+<div class="panel hidden" id="onlinePanel">
+<div class="row">
+<input id="myName" placeholder="השם שלי" maxlength="20">
+<button id="hostBtn" class="big">פתח חדר</button>
+</div>
+<div class="row">
+<input id="joinCode" placeholder="קוד חדר" maxlength="6" style="text-transform:uppercase">
+<button id="joinBtn" class="big">הצטרף</button>
+</div>
+<div id="roomInfo" style="text-align:center;font-weight:700"></div>
+</div>
+
+<div id="status"></div>
+<div id="board"></div>
+<div class="row" style="margin-top:10px">
+<button id="newBtn">סיבוב חדש</button>
+<button id="hintBtn">רמז</button>
+<button id="undoBtn">בטל מהלך</button>
+<button id="soundBtn">🔊 צליל</button>
+</div>
+
+<div class="panel hidden" id="chatPanel">
+<div id="chatlog"></div>
+<div class="row">
+<input id="chatInput" placeholder="הודעה ליריב…" maxlength="200" style="flex:1;width:auto;text-align:right">
+<button id="chatSend">שלח</button>
+</div>
+<div class="row">
+<button class="quick">מהלך יפה! 👏</button>
+<button class="quick">עוד רגע אני מנצח 😎</button>
+<button class="quick">שחק שוב?</button>
+</div>
+</div>
+
+<div class="panel">
+<b>המאזן שלי מול כל יריב</b>
+<table><thead><tr><th>יריב</th><th>ניצחונות</th><th>הפסדים</th><th>תיקו</th></tr></thead>
+<tbody id="records"></tbody></table>
+</div>
+</div>
+
+<div id="aquarium" class="hidden">
+<div id="tank"></div>
+<div class="row">
+<button id="feedBtn">האכל 🍞</button>
+<button id="songBtn">שיר הדגים 🎵</button>
+<button id="addFishBtn">דג חדש 🐟</button>
+<button id="waveBtn">גל 🌊</button>
+<button id="backBtn">חזרה למשחק</button>
+</div>
+<div style="text-align:center">❤️ <span id="hearts">0</span> · גע בדג, גרור וזרוק אותו</div>
+</div>
+</div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let mode="cpu", size=5, run=4, diff="medium", mySym="X", sound=true;
+let board=[], turn="X", over=false, history=[], opponent="מחשב בינוני";
+let peer=null, conn=null, isHost=false, onlineReady=false, oppName="חבר";
+const records=JSON.parse(localStorage.getItem("xo-records")||"{}");
+function saveRecords(){localStorage.setItem("xo-records",JSON.stringify(records));renderRecords();}
+function renderRecords(){
+  $("#records").innerHTML=Object.entries(records).map(([k,v])=>
+   `<tr><td>${k}</td><td>${v.w}</td><td>${v.l}</td><td>${v.d}</td></tr>`).join("")
+   ||`<tr><td colspan="4">עוד אין משחקים</td></tr>`;
+}
+function beep(f=600,d=.12){ if(!sound)return; try{
+  const ctx=beep.ctx||(beep.ctx=new (window.AudioContext||window.webkitAudioContext)());
+  const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.type="sine";
+  g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);
+  o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+d);}catch(e){} }
+function lines(){const L=[];const idx=(r,c)=>r*size+c;
+  for(let r=0;r<size;r++)for(let c=0;c+run<=size;c++)L.push([...Array(run)].map((_,i)=>idx(r,c+i)));
+  for(let c=0;c<size;c++)for(let r=0;r+run<=size;r++)L.push([...Array(run)].map((_,i)=>idx(r+i,c)));
+  for(let r=0;r+run<=size;r++)for(let c=0;c+run<=size;c++)L.push([...Array(run)].map((_,i)=>idx(r+i,c+i)));
+  for(let r=0;r+run<=size;r++)for(let c=run-1;c<size;c++)L.push([...Array(run)].map((_,i)=>idx(r+i,c-i)));
+  return L;}
+let LINES=lines();
+function winner(b){for(const L of LINES){const v=b[L[0]];if(v&&L.every(i=>b[i]===v))return{w:v,line:L};}return null;}
+function reset(send=true){
+  LINES=lines();board=Array(size*size).fill("");turn="X";over=false;history=[];
+  opponent = mode==="cpu" ? (diff==="high"?"מחשב גבוה":"מחשב בינוני")
+           : mode==="online" ? oppName : "שחקן שני במכשיר";
+  draw();status();
+  if(send&&mode==="online"&&conn&&conn.open)conn.send({t:"reset",size,run});
+  if(mode==="cpu"&&mySym==="O")setTimeout(cpuMove,450);
+}
+function status(msg){
+  if(msg){$("#status").textContent=msg;return;}
+  if(over)return;
+  if(mode==="online"&&!onlineReady){$("#status").textContent="ממתין לחבר…";return;}
+  const mine = mode==="local" || turn===mySym;
+  $("#status").textContent = mine?`תורך (${turn})`:`תור היריב (${turn})`;
+}
+function draw(winLine=[]){
+  const el=$("#board");el.style.gridTemplateColumns=`repeat(${size},1fr)`;el.innerHTML="";
+  board.forEach((v,i)=>{const d=document.createElement("div");
+    d.className="cell "+v.toLowerCase()+(winLine.includes(i)?" win":"");
+    d.textContent=v;d.onclick=()=>play(i);el.appendChild(d);});
+}
+function finish(res){
+  over=true;
+  const rec=records[opponent]||(records[opponent]={w:0,l:0,d:0});
+  if(!res){rec.d++;status("תיקו! 🤝");beep(440,.25);}
+  else if(mode==="local"){status(`${res.w} ניצח! 🏆`);beep(880,.3);}
+  else if(res.w===mySym){rec.w++;status("ניצחת! 🏆");[660,880,1100].forEach((f,i)=>setTimeout(()=>beep(f,.2),i*130));}
+  else{rec.l++;status("היריב ניצח");beep(220,.3);}
+  saveRecords();draw(res?res.line:[]);
+}
+function place(i,sym){
+  board[i]=sym;history.push(i);beep(sym==="X"?700:520,.1);
+  const res=winner(board);
+  if(res)return finish(res);
+  if(board.every(Boolean))return finish(null);
+  turn=sym==="X"?"O":"X";draw();status();
+}
+function play(i,remote=false){
+  if(over||board[i])return;
+  if(mode==="cpu"&&turn!==mySym)return;
+  if(mode==="online"&&!remote&&(turn!==mySym||!onlineReady))return;
+  place(i,turn);
+  if(mode==="online"&&!remote&&conn&&conn.open)conn.send({t:"move",i});
+  if(mode==="cpu"&&!over)setTimeout(cpuMove,420);
+}
+function scoreMove(b,i,sym){
+  const opp=sym==="X"?"O":"X";let s=0;
+  for(const L of LINES){if(!L.includes(i))continue;
+    const mine=L.filter(j=>b[j]===sym).length, theirs=L.filter(j=>b[j]===opp).length;
+    if(theirs===0)s+=Math.pow(10,mine);
+    if(mine===0)s+=Math.pow(10,theirs)*0.9;}
+  const c=(size-1)/2,r=Math.floor(i/size),col=i%size;
+  return s+(size-Math.abs(r-c)-Math.abs(col-c));
+}
+function cpuMove(){
+  if(over)return;const sym=mySym==="X"?"O":"X";
+  const empty=board.map((v,i)=>v?"":i).filter(v=>v!=="");
+  let pick;
+  const winNow=empty.find(i=>{board[i]=sym;const w=winner(board);board[i]="";return w;});
+  const block=empty.find(i=>{board[i]=mySym;const w=winner(board);board[i]="";return w;});
+  if(diff==="high"||Math.random()<.75){
+    pick=winNow??block??empty.sort((a,b)=>scoreMove(board,b,sym)-scoreMove(board,a,sym))[0];
+    if(diff==="medium"&&Math.random()<.3)pick=empty[Math.floor(Math.random()*empty.length)];
+  }else pick=empty[Math.floor(Math.random()*empty.length)];
+  place(pick,sym);
+}
+/* online via PeerJS cloud broker: host id carries the room code */
+function myName(){return $("#myName").value.trim()||"שחקן";}
+function setupConn(c){
+  conn=c;
+  conn.on("open",()=>{onlineReady=true;
+    conn.send({t:"hello",name:myName(),size,run});
+    $("#chatPanel").classList.remove("hidden");status();});
+  conn.on("data",d=>{
+    if(d.t==="hello"){oppName=d.name||"חבר";
+      if(!isHost){size=d.size;run=d.run;syncButtons();}
+      opponent=oppName;reset(false);status(`משחק מול ${oppName}`);}
+    if(d.t==="move")play(d.i,true);
+    if(d.t==="reset"){size=d.size;run=d.run;syncButtons();reset(false);}
+    if(d.t==="chat")addChat(oppName,d.text);
+  });
+  conn.on("close",()=>{onlineReady=false;status("החבר התנתק");});
+}
+$("#hostBtn").onclick=()=>{
+  const code=Math.random().toString(36).slice(2,6).toUpperCase();
+  isHost=true;mySym="X";syncButtons();
+  peer=new Peer("zohar-xo-"+code);
+  peer.on("open",()=>{$("#roomInfo").textContent=`קוד החדר שלך: ${code} — שלח אותו לחבר`;});
+  peer.on("connection",setupConn);
+  peer.on("error",e=>status("שגיאת חיבור: "+e.type));
+};
+$("#joinBtn").onclick=()=>{
+  const code=$("#joinCode").value.trim().toUpperCase();if(!code)return;
+  isHost=false;mySym="O";syncButtons();
+  peer=new Peer();
+  peer.on("open",()=>setupConn(peer.connect("zohar-xo-"+code,{reliable:true})));
+  peer.on("error",e=>status("לא נמצא חדר עם הקוד הזה"));
+};
+function addChat(who,text){
+  const d=document.createElement("div");
+  d.innerHTML=`<b></b> <span></span>`;
+  d.querySelector("b").textContent=who+":";d.querySelector("span").textContent=text;
+  $("#chatlog").appendChild(d);$("#chatlog").scrollTop=1e6;beep(990,.08);
+}
+function sendChat(text){
+  text=(text||$("#chatInput").value).trim();if(!text)return;
+  addChat(myName(),text);$("#chatInput").value="";
+  if(conn&&conn.open)conn.send({t:"chat",text});
+}
+$("#chatSend").onclick=()=>sendChat();
+$("#chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
+$$(".quick").forEach(b=>b.onclick=()=>sendChat(b.textContent));
+/* controls */
+function syncButtons(){
+  $$("[data-size]").forEach(b=>b.classList.toggle("on",+b.dataset.size===size));
+  $$("[data-run]").forEach(b=>{b.classList.toggle("on",+b.dataset.run===run);b.disabled=+b.dataset.run>size;});
+  $$("[data-sym]").forEach(b=>b.classList.toggle("on",b.dataset.sym===mySym));
+  $$("[data-diff]").forEach(b=>b.classList.toggle("on",b.dataset.diff===diff));
+}
+$$("#modes [data-mode]").forEach(b=>b.onclick=()=>{
+  mode=b.dataset.mode;
+  $$("#modes [data-mode]").forEach(x=>x.classList.toggle("on",x===b));
+  $("#onlinePanel").classList.toggle("hidden",mode!=="online");
+  $("#diffRow").classList.toggle("hidden",mode!=="cpu");
+  if(mode!=="online")$("#chatPanel").classList.add("hidden");
+  reset(false);
+});
+$$("[data-size]").forEach(b=>b.onclick=()=>{size=+b.dataset.size;if(run>size)run=size;syncButtons();reset();});
+$$("[data-run]").forEach(b=>b.onclick=()=>{run=+b.dataset.run;syncButtons();reset();});
+$$("[data-diff]").forEach(b=>b.onclick=()=>{diff=b.dataset.diff;syncButtons();reset(false);});
+$$("[data-sym]").forEach(b=>b.onclick=()=>{if(mode==="online")return;mySym=b.dataset.sym;syncButtons();reset(false);});
+$("#newBtn").onclick=()=>reset();
+$("#undoBtn").onclick=()=>{if(mode==="online")return;
+  const n=mode==="cpu"?2:1;for(let k=0;k<n&&history.length;k++)board[history.pop()]="";
+  over=false;turn=history.length%2?"O":"X";draw();status();};
+$("#hintBtn").onclick=()=>{if(over)return;
+  const empty=board.map((v,i)=>v?"":i).filter(v=>v!=="");
+  const best=empty.sort((a,b)=>scoreMove(board,b,turn)-scoreMove(board,a,turn))[0];
+  const cell=$("#board").children[best];cell.style.outline="4px solid #ffb703";
+  setTimeout(()=>cell.style.outline="",1200);};
+$("#soundBtn").onclick=e=>{sound=!sound;e.target.textContent=sound?"🔊 צליל":"🔇 שקט";};
+/* aquarium */
+const CREATURES=["🐠","🐟","🐡","🐙","🦑","🐢","🦀","🐬","🪼","🦐"];
+let hearts=0;
+function addFish(emoji){
+  const t=$("#tank"),f=document.createElement("div");
+  f.className="fish";f.textContent=emoji||CREATURES[Math.floor(Math.random()*CREATURES.length)];
+  let x=Math.random()*80,y=10+Math.random()*70,vx=(Math.random()<.5?-1:1)*(.08+Math.random()*.15),vy=0;
+  f.style.left=x+"%";f.style.top=y+"%";t.appendChild(f);
+  setInterval(()=>{if(f.dataset.drag)return;
+    x+=vx;y+=Math.sin(Date.now()/900+x)*.05+vy;vy*=.95;
+    if(x<0||x>88)vx*=-1;x=Math.max(0,Math.min(88,x));y=Math.max(2,Math.min(86,y));
+    f.style.left=x+"%";f.style.top=y+"%";
+    f.style.transform=`scaleX(${vx>0?-1:1})`;},50);
+  f.addEventListener("pointerdown",e=>{f.dataset.drag=1;f.setPointerCapture(e.pointerId);
+    hearts++;$("#hearts").textContent=hearts;beep(500+Math.random()*700,.18);});
+  f.addEventListener("pointermove",e=>{if(!f.dataset.drag)return;
+    const r=t.getBoundingClientRect();
+    x=(e.clientX-r.left)/r.width*100-4;y=(e.clientY-r.top)/r.height*100-4;
+    f.style.left=x+"%";f.style.top=y+"%";});
+  f.addEventListener("pointerup",()=>{delete f.dataset.drag;vy=-.6;beep(300,.15);});
+  return f;
+}
+for(let i=0;i<9;i++)addFish(CREATURES[i]);
+for(let i=0;i<14;i++){const b=document.createElement("div");b.className="bubble";
+  const s=6+Math.random()*16;b.style.width=b.style.height=s+"px";
+  b.style.left=Math.random()*96+"%";b.style.bottom="-20px";
+  b.style.animationDelay=(Math.random()*4)+"s";$("#tank").appendChild(b);}
+$("#aqBtn").onclick=()=>{$("#game").classList.add("hidden");$("#aquarium").classList.remove("hidden");};
+$("#backBtn").onclick=()=>{$("#aquarium").classList.add("hidden");$("#game").classList.remove("hidden");};
+$("#addFishBtn").onclick=()=>{addFish();beep(800,.15);};
+$("#feedBtn").onclick=()=>{beep(600,.1);$$(".fish").forEach(f=>f.style.top=(15+Math.random()*25)+"%");};
+$("#songBtn").onclick=()=>{[523,587,659,784,880].forEach((f,i)=>setTimeout(()=>beep(f,.25),i*180));
+  hearts+=5;$("#hearts").textContent=hearts;};
+$("#waveBtn").onclick=()=>{beep(200,.4);$$(".fish").forEach(f=>{
+  f.style.left=Math.random()*85+"%";f.style.top=(5+Math.random()*80)+"%";});};
+/* PWA install */
+let deferred=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;
+  $("#installBtn").classList.remove("hidden");});
+$("#installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;
+  $("#installBtn").classList.add("hidden");}};
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+renderRecords();syncButtons();reset(false);
+</script>
+</body>
+</html>
