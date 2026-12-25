@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>XO-Zohar גרסה 25-12-2026 - 10</title>
-<!-- VERSION: XO-Zohar גרסה 25-12-2026 - 10 | בכל עדכון: עדכן תאריך שינוי אחרון (DD-MM-YYYY), הגדל nn באחד, ועדכן CACHE ב-sw.js לאותו מספר. -->
+<title>XO-Zohar גרסה 25-12-2026 - 11</title>
+<!-- VERSION: XO-Zohar גרסה 25-12-2026 - 11 | בכל עדכון: עדכן תאריך שינוי אחרון (DD-MM-YYYY), הגדל nn באחד, ועדכן CACHE ב-sw.js לאותו מספר. -->
 <meta name="theme-color" content="#0b1026">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -12,7 +12,7 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{font-family:system-ui,"Segoe UI",Arial,sans-serif;color:#fff;height:100dvh;overflow:hidden;background:#0b1026}
+body{font-family:system-ui,"Segoe UI",Arial,sans-serif;color:#fff;height:100vh;height:100svh;overflow:hidden;background:#0b1026}
 /* ---------- worlds ---------- */
 #scene{position:fixed;inset:0;z-index:0;transition:background 1s;overflow:hidden}
 #scene::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#ffffff2e,transparent 55%),radial-gradient(ellipse at 50% 115%,#00000066,transparent 60%)}
@@ -75,24 +75,27 @@ body[data-particle="sway"] .particle{animation-name:sway}
  max-width:170px;box-shadow:0 6px 16px #0007;position:relative}
 #charBubble::after{content:"";position:absolute;bottom:-7px;inset-inline-start:26px;border:8px solid transparent;border-top-color:#fffffff2;border-bottom:0}
 /* ---------- layout: free screen, big board ---------- */
-.wrap{position:relative;z-index:5;max-width:680px;height:100dvh;margin:0 auto;padding:6px 10px 8px;display:flex;flex-direction:column}
+/* Fixed-height chrome + one flexible board zone: board size depends ONLY on
+   viewport, never on game state, so it cannot jump after the first click. */
+.wrap{position:relative;z-index:5;max-width:680px;height:100vh;height:100svh;margin:0 auto;padding:6px 10px 8px;display:flex;flex-direction:column}
 #game{display:flex;flex-direction:column;align-items:center;flex:1;min-height:0;width:100%}
 #aquarium{display:flex;flex-direction:column;flex:1;min-height:0;width:100%}
 .zohar{color:#ff8c1a;font-weight:900}
 .verSmall{font-size:11px;font-weight:600;opacity:.92}
-.topbar{display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap;position:relative;z-index:6}
-.topbar h1{font-size:13px;margin:0;text-shadow:0 2px 10px #000a;white-space:nowrap}
-.topbar .sp{flex:1}
+.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;position:relative;z-index:6;height:46px;flex:none}
+.topbar h1{font-size:13px;margin:0;text-shadow:0 2px 10px #000a;white-space:nowrap;justify-self:start;overflow:hidden}
+.topbar .topActions{display:flex;gap:6px;justify-self:end}
 button{border:0;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;background:#00000055;color:#fff;cursor:pointer;
- box-shadow:inset 0 0 0 1.5px #ffffff44,0 4px 10px #0005;backdrop-filter:blur(3px)}
+ box-shadow:inset 0 0 0 1.5px #ffffff44,0 4px 10px #0005;backdrop-filter:blur(3px);white-space:nowrap}
 button.on{background:#ffb703;color:#231900;box-shadow:0 4px 12px #0007}
 button:disabled{opacity:.35}
 button:active{transform:scale(.95)}
-#settingsBtn{background:#ffb703;color:#231900;font-size:16px;padding:10px 18px;position:relative;z-index:7;pointer-events:auto}
-#worldName{text-align:center;font-size:13px;font-weight:700;opacity:.95;text-shadow:0 1px 6px #000;margin-top:2px}
-#status{text-align:center;font-size:19px;font-weight:800;min-height:26px;margin:4px 0 2px;text-shadow:0 2px 10px #000c}
-#board{display:grid;gap:7px;width:min(97vw,560px,calc(100dvh - 290px));margin:auto;perspective:900px;flex:none}
-.cell{aspect-ratio:1;border-radius:16px;background:linear-gradient(150deg,#ffffff30,#ffffff12);font-size:clamp(30px,10vw,58px);
+#settingsBtn{background:#ffb703;color:#231900;font-size:16px;padding:10px 18px;position:relative;z-index:7;pointer-events:auto;justify-self:center}
+#worldName{text-align:center;font-size:13px;font-weight:700;opacity:.95;text-shadow:0 1px 6px #000;margin-top:2px;height:20px;line-height:20px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#status{text-align:center;font-size:19px;font-weight:800;height:28px;line-height:28px;margin:2px 0;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-shadow:0 2px 10px #000c}
+#boardZone{flex:1;min-height:0;width:100%;display:grid;place-items:center}
+#board{display:grid;grid-auto-rows:1fr;gap:7px;width:min(96vw,560px,calc(100svh - 318px));aspect-ratio:1;perspective:900px;flex:none;container-type:inline-size}
+.cell{min-width:0;min-height:0;border-radius:16px;background:linear-gradient(150deg,#ffffff30,#ffffff12);font-size:11cqw;
  font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;
  box-shadow:inset 0 0 0 2px #ffffff40,0 10px 18px #0006,inset 0 -8px 14px #0003;transform:rotateX(4deg);transition:transform .12s}
 .cell:active{transform:rotateX(0) scale(.94)}
@@ -101,9 +104,9 @@ button:active{transform:scale(.95)}
 .cell.win{background:linear-gradient(150deg,#ffd166,#ffb703);color:#231900;text-shadow:none;animation:winPulse .55s ease infinite alternate}
 .cell.threat{box-shadow:inset 0 0 0 3px #ff4757,0 0 16px #ff4757aa}
 #board[data-size="3"]{gap:10px}
-#board[data-size="3"] .cell{font-size:clamp(56px,18vw,110px);border-radius:22px}
+#board[data-size="3"] .cell{font-size:19cqw;border-radius:22px}
 #board[data-size="7"]{gap:5px}
-#board[data-size="7"] .cell{font-size:clamp(22px,7vw,44px);border-radius:12px}
+#board[data-size="7"] .cell{font-size:8.5cqw;border-radius:12px}
 body[data-cell-style="sunken"] .cell,
 body[data-cell-style="empty-raised"] .cell.x,body[data-cell-style="empty-raised"] .cell.o,
 body[data-cell-style="empty-sunken"] .cell:not(.x):not(.o){background:linear-gradient(150deg,#00000038,#ffffff0d);transform:none;box-shadow:inset 0 6px 14px #000a,inset 0 -3px 6px #ffffff30,inset 0 0 0 2px #00000055}
@@ -114,18 +117,18 @@ body[data-cell-style="sunken"] .cell.win,body[data-cell-style="empty-raised"] .c
 body[data-cell-style="sunken"] .cell.threat,body[data-cell-style="empty-sunken"] .cell.threat{box-shadow:inset 0 6px 14px #000a,inset 0 0 0 3px #ff4757,0 0 16px #ff4757aa}
 #cellStyleRow button{flex:1 1 44%;white-space:normal;line-height:1.25}
 @keyframes winPulse{from{transform:scale(1)}to{transform:scale(1.07)}}
-.actionRow{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap;align-items:center;width:100%}
+.actionRow{display:flex;gap:6px;justify-content:center;align-items:center;margin:8px auto 0;flex-wrap:nowrap;width:min(96vw,560px);height:72px;flex:none}
 .actionRow button{padding:9px 16px;font-size:15px;transition:all .25s ease}
 .actionRow button:disabled{opacity:.32;filter:grayscale(.7);cursor:not-allowed}
 #newBtn.bigNew{flex:1 1 100%;max-width:560px;padding:18px 24px;font-size:26px;font-weight:900;color:#231900;
  background:linear-gradient(180deg,#ffe66d,#ffb703 55%,#fb8500);border-radius:999px;
  box-shadow:0 0 0 3px #fff8,0 0 34px #ffb703cc,0 14px 30px #000a;animation:newPulse .6s ease infinite alternate}
 @keyframes newPulse{from{transform:scale(1)}to{transform:scale(1.045)}}
-#roundInfo{text-align:center;font-size:14px;font-weight:800;color:#ffe66d;text-shadow:0 1px 6px #000;margin:0 0 6px;min-height:20px}
+#roundInfo{text-align:center;font-size:14px;font-weight:800;color:#ffe66d;text-shadow:0 1px 6px #000;margin:0;height:22px;line-height:22px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .hidden{display:none!important}
 /* chat (online only, compact under board) */
-#chatPanel{margin:8px auto 0;width:min(97vw,560px);flex:none;background:#00000066;border-radius:16px;padding:8px;box-shadow:inset 0 0 0 1.5px #ffffff33}
-#chatlog{max-height:64px;overflow:auto;font-size:15px;line-height:1.5;padding:2px 4px}
+#chatPanel{margin:8px auto 0;width:min(96vw,560px);height:138px;flex:none;background:#00000066;border-radius:16px;padding:8px;box-shadow:inset 0 0 0 1.5px #ffffff33}
+#chatlog{height:44px;overflow:auto;font-size:15px;line-height:1.5;padding:2px 4px}
 #chatlog b{color:#ffd166}
 .chatRow{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .chatRow input{flex:1;min-width:140px;border:0;border-radius:999px;padding:9px 14px;font-size:16px}
@@ -151,7 +154,8 @@ td,th{padding:5px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
 .hint{font-size:13px;opacity:.85;line-height:1.5}
 .help{background:#ffffff14;border:1px solid #ffffff2e;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.65}
 .help ol{margin:4px 0;padding-inline-start:20px}
-#timerWrap{width:min(97vw,560px);height:8px;margin:4px auto 0;background:#00000055;border-radius:99px;overflow:hidden}
+#timerWrap{width:min(96vw,560px);height:8px;margin:4px auto;flex:none;background:#00000055;border-radius:99px;overflow:hidden;visibility:hidden}
+#timerWrap.show{visibility:visible}
 #timerBar{height:100%;width:100%;background:linear-gradient(90deg,#ff4757,#ffb703,#2ed573);transition:width .2s linear}
 #trophy{position:fixed;z-index:9992;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
 #trophy .card{background:#141c3fee;border:3px solid #ffb703;border-radius:24px;padding:26px 34px;text-align:center;font-size:26px;font-weight:900;box-shadow:0 24px 60px #000c;animation:winPulse .5s ease infinite alternate}
@@ -168,7 +172,7 @@ td,th{padding:5px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
 .food{position:absolute;z-index:1;font-size:18px;pointer-events:none;transition:all 1.6s ease}
 #aqBar{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 /* ---------- player profile / avatars ---------- */
-#playerBar{display:flex;align-items:stretch;justify-content:center;gap:14px;margin:2px auto 4px;width:min(97vw,560px)}
+#playerBar{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px auto;height:54px;flex:none;width:min(96vw,560px)}
 .pSide{display:flex;align-items:center;gap:8px;background:#00000055;border-radius:999px;padding:4px 14px 4px 6px;box-shadow:inset 0 0 0 1.5px #ffffff33;max-width:46%}
 .pSide .pName{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 5px #000}
 .pSide .pSym{font-weight:900}
@@ -230,7 +234,14 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
 .beam{position:absolute;top:-10dvh;width:120px;height:130dvh;pointer-events:none;opacity:.5;transform-origin:top center;
  background:linear-gradient(180deg,#ffffffcc,#ffffff00 75%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);animation:beamSwing 2.6s ease-in-out infinite alternate}
 @keyframes beamSwing{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
-@media (max-height:720px){#charFace{font-size:38px}#charBubble{display:none}.cubeWrap{width:38px;height:38px}.avatar{width:34px;height:34px}#status{font-size:17px;min-height:22px}.topbar button{padding:6px 10px}}
+@media (max-height:720px){#charFace{font-size:38px}#charBubble{display:none}.cubeWrap{width:38px;height:38px}.avatar{width:34px;height:34px}#status{font-size:17px}.topbar button{padding:6px 10px}}
+@media (max-height:560px){.topbar{height:38px}#worldName{display:none}#status{height:24px;line-height:24px;font-size:16px}
+ #roundInfo{display:none}#playerBar{height:42px}.avatar{width:30px;height:30px}.pScore{font-size:16px}
+ .actionRow{height:54px;margin-top:4px}#newBtn.bigNew{padding:10px 18px;font-size:20px}
+ #chatPanel{height:64px;padding:6px}#chatlog{display:none}#chatPanel .chatRow:last-child{display:none}#character{display:none}.cubeWrap{display:none}}
+@media (max-height:420px){#playerBar{display:none}}
+@media (max-width:560px){.topbar h1{font-size:11px}.verSmall{font-size:10px}#settingsBtn{font-size:14px;padding:8px 12px}
+ .topbar button{padding:7px 9px;font-size:14px}}
 </style>
 </head>
 <body data-world="space">
@@ -242,10 +253,12 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
 
 <div class="wrap">
  <div class="topbar">
-  <h1 dir="auto">XO-<span class="zohar">Zohar</span> <span class="verSmall">גרסה 25-12-2026 - 10</span></h1><div class="sp"></div>
-  <button id="worldBtn" title="עולם חדש">🎲</button>
-  <button id="aqBtn">🐠 אקווריום</button>
+  <h1 dir="auto">XO-<span class="zohar">Zohar</span> <span class="verSmall">גרסה 25-12-2026 - 11</span></h1>
   <button id="settingsBtn">⚙️ הגדרות</button>
+  <div class="topActions">
+   <button id="worldBtn" title="עולם חדש">🎲</button>
+   <button id="aqBtn" title="אקווריום">🐠</button>
+  </div>
  </div>
  <div id="worldName"></div>
 
@@ -257,8 +270,8 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
    <div id="vsBadge">VS</div>
    <div class="pSide"><span id="oppAvatar"></span><span class="pInfo"><span class="pName" id="oppNameLbl">יריב</span><span class="pScore" id="oppScore">0</span></span><span class="pSym" id="oppSymLbl">O</span></div>
   </div>
-  <div id="timerWrap" class="hidden"><div id="timerBar"></div></div>
-  <div id="board"></div>
+  <div id="timerWrap"><div id="timerBar"></div></div>
+  <div id="boardZone"><div id="board"></div></div>
   <div class="actionRow">
    <button id="newBtn">סיבוב חדש</button>
    <button id="hintBtn">רמז 💡</button>
@@ -432,7 +445,7 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
 </aside>
 
 <script>
-const VERSION="XO-Zohar גרסה 25-12-2026 - 10"; // VERSION: update date + increment nn on every change; keep sw.js CACHE in sync.
+const VERSION="XO-Zohar גרסה 25-12-2026 - 11"; // VERSION: update date + increment nn on every change; keep sw.js CACHE in sync.
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let mode="cpu", size=5, run=4, diff="medium", mySym="X", sound=true;
@@ -504,7 +517,7 @@ function updateControls(){
   hb.disabled=!canHint();
   ub.disabled=!canUndo();
   hb.textContent=`רמז 💡 (${hintsLeft})`;
-  renderRoundInfo();requestAnimationFrame(fitLayout);
+  renderRoundInfo();
 }
 function resizePhoto(file,maxSize,quality){
   return new Promise((resolve,reject)=>{
@@ -811,17 +824,36 @@ $$("#cellStyleRow button").forEach(b=>b.onclick=()=>{
   cellStyle=b.dataset.cellstyle;localStorage.setItem("xo-cell-style",cellStyle);
   applyCellStyle();beep(700,.08);});
 applyCellStyle();
-function fitLayout(){
-  const boardEl=$("#board");if(!boardEl||$("#game").classList.contains("hidden"))return;
-  const reserved=[".topbar","#worldName","#status","#roundInfo","#playerBar","#timerWrap",".actionRow","#chatPanel"]
-    .reduce((sum,sel)=>{const el=$(sel);
-      return sum+(el&&!el.classList.contains("hidden")?el.offsetHeight:0);},0);
-  const availH=innerHeight-reserved-34;
-  const availW=Math.min(innerWidth-16,560);
-  const side=Math.max(170,Math.floor(Math.min(availW,availH)));
+/* Board side is computed ONLY from viewport size (fixed chrome heights),
+   never from live element heights or game state. Small height changes
+   (mobile URL bar showing/hiding on tap) are ignored while the board
+   still fits, so the board never jumps after the first click. */
+let lastFit={w:0,h:0,side:0,chat:false};
+function chromeReserve(chatOpen){
+  const short=innerHeight<=560;
+  /* topbar+world+status+round+player+timer+actions+padding+margins (fixed CSS heights) */
+  let r=innerHeight<=420?158:short?204:318;
+  if(chatOpen)r+=short?72:146;
+  return r;}
+function fitLayout(force=false){
+  const boardEl=$("#board");if(!boardEl)return;
+  const chatOpen=!$("#chatPanel").classList.contains("hidden");
+  const w=innerWidth,h=innerHeight;
+  const availH=h-chromeReserve(chatOpen);
+  const availW=Math.min(w-20,560);
+  let side=Math.floor(Math.min(availW,availH));
+  side=Math.max(120,side);
+  if(!force&&lastFit.side&&chatOpen===lastFit.chat){
+    const dw=Math.abs(w-lastFit.w),dh=Math.abs(h-lastFit.h);
+    /* ignore browser-chrome height wobble; keep size if it still fits */
+    if(dw<=2&&dh<90&&lastFit.side<=Math.min(availW,availH)+2)return;
+    if(side===lastFit.side){lastFit={w,h,side,chat:chatOpen};return;}
+  }
+  lastFit={w,h,side,chat:chatOpen};
   boardEl.style.width=side+"px";}
-addEventListener("resize",()=>requestAnimationFrame(fitLayout));
-addEventListener("orientationchange",()=>setTimeout(fitLayout,60));
+fitLayout(true);
+addEventListener("resize",()=>requestAnimationFrame(()=>fitLayout()));
+addEventListener("orientationchange",()=>setTimeout(()=>fitLayout(true),80));
 
 /* ================= settings drawer ================= */
 function openSettings(open){
@@ -997,12 +1029,12 @@ function confetti(){
     $("#scene").appendChild(p);setTimeout(()=>p.remove(),5000);}
 }
 let timerInt=null;
-function stopTimer(){clearInterval(timerInt);timerInt=null;$("#timerWrap").classList.add("hidden");}
+function stopTimer(){clearInterval(timerInt);timerInt=null;$("#timerWrap").classList.remove("show");}
 function startTimer(){
   stopTimer();if(!fastMode||over)return;
   const myTurn=mode==="local"||turn===mySym;
   if(!myTurn||(mode==="online"&&!onlineReady))return;
-  let left=150;$("#timerWrap").classList.remove("hidden");$("#timerBar").style.width="100%";
+  let left=150;$("#timerWrap").classList.add("show");$("#timerBar").style.width="100%";
   timerInt=setInterval(()=>{left--;$("#timerBar").style.width=(left/1.5)+"%";
     if(left===30)beep(1200,.12);
     if(left<=0){stopTimer();say("נגמר הזמן! ⏱️");
@@ -1075,7 +1107,7 @@ function setupConn(c){
   conn=c;
   conn.on("open",()=>{onlineReady=true;
     conn.send({t:"hello",name:myName(),photo:profile.thumb||"",size,run,round:roundIndex});
-    $("#chatPanel").classList.remove("hidden");openSettings(false);status();requestAnimationFrame(fitLayout);});
+    $("#chatPanel").classList.remove("hidden");openSettings(false);status();fitLayout(true);});
   conn.on("data",d=>{
     if(d.t==="hello"){oppName=d.name||"חבר";
       oppPhoto=(typeof d.photo==="string"&&d.photo.startsWith("data:image/")&&d.photo.length<60000)?d.photo:"";
@@ -1131,7 +1163,7 @@ $("#joinBtn").onclick=()=>{
 $("#shareBtn").onclick=async()=>{
   const link=location.origin+location.pathname+"?room="+currentCode;
   const text=`בוא נשחק X O! 🎲 פתח את הקישור, היכנס להגדרות ⚙️ ← אונליין עם חבר ← הקלד קוד ${currentCode} ולחץ הצטרף.\n${link}`;
-  try{if(navigator.share)await navigator.share({title:"XO-Zohar גרסה 25-12-2026 - 10",text,url:link});
+  try{if(navigator.share)await navigator.share({title:"XO-Zohar גרסה 25-12-2026 - 11",text,url:link});
       else{await navigator.clipboard.writeText(text);say("ההזמנה הועתקה 📤");}}
   catch(e){}};
 (function(){const q=new URLSearchParams(location.search).get("room");
@@ -1250,7 +1282,7 @@ for(let i=0;i<16;i++){const b=document.createElement("div");b.className="bubble"
   b.style.animationDelay=(Math.random()*4)+"s";$("#tank").appendChild(b);}
 $("#aqBtn").onclick=()=>{$("#game").classList.add("hidden");$("#aquarium").classList.remove("hidden");
   $("#props").classList.add("hidden");say("ברוכים לאקווריום 🐠");};
-$("#backBtn").onclick=()=>{$("#aquarium").classList.add("hidden");$("#game").classList.remove("hidden");requestAnimationFrame(fitLayout);
+$("#backBtn").onclick=()=>{$("#aquarium").classList.add("hidden");$("#game").classList.remove("hidden");fitLayout();
   $("#props").classList.remove("hidden");};
 $("#addFishBtn").onclick=()=>{addFish();beep(800,.15);hearts++;$("#hearts").textContent=hearts;};
 $("#feedBtn").onclick=()=>{beep(600,.1);const t=$("#tank");
