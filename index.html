@@ -78,6 +78,10 @@ button:active{transform:scale(.95)}
 .cell.o{color:#ff70a6;text-shadow:0 0 14px #ff70a6aa,0 3px 0 #57162e}
 .cell.win{background:linear-gradient(150deg,#ffd166,#ffb703);color:#231900;text-shadow:none;animation:winPulse .55s ease infinite alternate}
 .cell.threat{box-shadow:inset 0 0 0 3px #ff4757,0 0 16px #ff4757aa}
+#board[data-size="3"]{gap:10px}
+#board[data-size="3"] .cell{font-size:clamp(56px,18vw,110px);border-radius:22px}
+#board[data-size="7"]{gap:5px}
+#board[data-size="7"] .cell{font-size:clamp(22px,7vw,44px);border-radius:12px}
 @keyframes winPulse{from{transform:scale(1)}to{transform:scale(1.07)}}
 .actionRow{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 .actionRow button{padding:9px 16px;font-size:15px}
@@ -127,6 +131,67 @@ td,th{padding:5px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
 @keyframes bubUp{from{transform:translateY(0)}to{transform:translateY(-72dvh)}}
 .food{position:absolute;z-index:1;font-size:18px;pointer-events:none;transition:all 1.6s ease}
 #aqBar{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+/* ---------- player profile / avatars ---------- */
+#playerBar{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px auto 8px;width:min(97vw,560px)}
+.pSide{display:flex;align-items:center;gap:8px;background:#00000055;border-radius:999px;padding:4px 14px 4px 6px;box-shadow:inset 0 0 0 1.5px #ffffff33;max-width:46%}
+.pSide .pName{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 5px #000}
+.pSide .pSym{font-weight:900}
+.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2.5px solid #ffb703;background:#ffffff2a;flex:none}
+.avatar.emoji{display:flex;align-items:center;justify-content:center;font-size:24px}
+#vsBadge{font-weight:900;font-size:14px;background:#ff4757;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px #0008;flex:none}
+.cell img.token{width:78%;height:78%;border-radius:50%;object-fit:cover;border:3px solid #ffb703;box-shadow:0 4px 12px #0009;pointer-events:none}
+.cell.win img.token{border-color:#fff}
+#photoPreview{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #ffb703;background:#ffffff2a}
+.profileRow{display:flex;gap:12px;align-items:center}
+.profileRow .col{flex:1;display:flex;flex-direction:column;gap:6px}
+.profileRow input[type=text]{border:0;border-radius:999px;padding:11px 14px;font-size:16px;text-align:center;width:100%}
+label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8px;font-size:15px;font-weight:700;background:#00000055;color:#fff;cursor:pointer;box-shadow:inset 0 0 0 1.5px #ffffff44}
+#resetRecords{background:#ff4757;color:#fff;width:100%;padding:11px}
+/* ---------- Las Vegas win animation ---------- */
+#vegas{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;background:#00000088}
+#vegas .stage{position:relative;text-align:center;padding:28px 22px;max-width:94vw;animation:vegasIn .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes vegasIn{from{transform:scale(.4) rotate(-4deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+#vegas .vName{font-size:clamp(40px,13vw,84px);font-weight:900;line-height:1.1;word-break:break-word}
+#vegas .vSub{font-size:clamp(20px,6vw,32px);font-weight:800;margin-top:6px}
+#vegas .vPhoto{width:110px;height:110px;border-radius:50%;object-fit:cover;border:5px solid #ffd700;box-shadow:0 0 34px #ffd700cc;margin-bottom:8px}
+#vegas .tapHint{margin-top:16px;font-size:13px;opacity:.85}
+/* neon marquee */
+#vegas.neon{background:radial-gradient(ellipse at 50% 40%,#2b0a4a,#07001a 75%)}
+#vegas.neon .stage{border:6px dotted #ffd700;border-radius:26px;background:#12002add;animation:vegasIn .45s cubic-bezier(.2,1.6,.4,1),bulbBlink .5s steps(2) infinite}
+@keyframes bulbBlink{50%{border-color:#ff2e88;box-shadow:0 0 44px #ff2e88aa}}
+#vegas.neon .vName{color:#fff;text-shadow:0 0 8px #ff2e88,0 0 22px #ff2e88,0 0 46px #ff2e88,0 0 70px #7b2ff7;animation:neonFlicker 1.6s infinite}
+@keyframes neonFlicker{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.4}94%{opacity:1}96%{opacity:.6}97%{opacity:1}}
+#vegas.neon .vSub{color:#ffe66d;text-shadow:0 0 14px #ffb703}
+/* slot machine */
+#vegas.slot{background:radial-gradient(ellipse at 50% 35%,#5c0a1e,#16000a 78%)}
+#vegas.slot .stage{background:linear-gradient(180deg,#8a1020,#4a0512);border:5px solid #ffd700;border-radius:26px;box-shadow:0 0 50px #ffd70077}
+#vegas.slot .vName{color:#ffd700;text-shadow:0 3px 0 #8a5a00,0 0 26px #ffb703}
+#vegas.slot .vSub{color:#fff}
+.reels{display:flex;gap:10px;justify-content:center;margin-bottom:14px;direction:ltr}
+.reel{width:74px;height:92px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:inset 0 12px 18px #0006,inset 0 -12px 18px #0006}
+.reel .strip{display:flex;flex-direction:column;animation:reelSpin .28s linear infinite}
+.reel span{height:92px;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:900;color:#c1121f;flex:none}
+.reel.stop .strip{animation:none;transform:translateY(0)}
+@keyframes reelSpin{from{transform:translateY(0)}to{transform:translateY(-368px)}}
+/* fireworks */
+#vegas.fireworks{background:linear-gradient(180deg,#02021c,#0a1040 70%,#1a0b3d)}
+#vegas.fireworks .vName{color:#fff;text-shadow:0 0 18px #4cc9f0,0 0 44px #ff70a6}
+#vegas.fireworks .vSub{color:#ffe66d}
+.fw{position:absolute;border-radius:50%;pointer-events:none;animation:fwBurst 1.15s ease-out forwards}
+@keyframes fwBurst{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.25);opacity:0}}
+/* jackpot coins */
+#vegas.jackpot{background:radial-gradient(ellipse at 50% 30%,#4a3200,#140c00 78%)}
+#vegas.jackpot .vName{background:linear-gradient(180deg,#fff6c9,#ffd700 45%,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px #ffb70388)}
+#vegas.jackpot .vSub{color:#ffe66d}
+.coin{position:absolute;top:-60px;font-size:38px;pointer-events:none;animation:coinFall linear forwards}
+@keyframes coinFall{to{transform:translateY(115dvh) rotate(720deg)}}
+/* spotlight */
+#vegas.spotlight{background:#050505}
+#vegas.spotlight .vName{color:#fff;text-shadow:0 0 30px #fff8}
+#vegas.spotlight .vSub{color:#ffd700}
+.beam{position:absolute;top:-10dvh;width:120px;height:130dvh;pointer-events:none;opacity:.5;transform-origin:top center;
+ background:linear-gradient(180deg,#ffffffcc,#ffffff00 75%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);animation:beamSwing 2.6s ease-in-out infinite alternate}
+@keyframes beamSwing{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
 </style>
 </head>
 <body data-world="space">
@@ -147,6 +212,11 @@ td,th{padding:5px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
 
  <div id="game">
   <div id="status"></div>
+  <div id="playerBar">
+   <div class="pSide"><span id="meAvatar"></span><span class="pName" id="meNameLbl">אני</span><span class="pSym" id="meSymLbl">X</span></div>
+   <div id="vsBadge">VS</div>
+   <div class="pSide"><span id="oppAvatar"></span><span class="pName" id="oppNameLbl">יריב</span><span class="pSym" id="oppSymLbl">O</span></div>
+  </div>
   <div id="scoreLine"></div>
   <div id="timerWrap" class="hidden"><div id="timerBar"></div></div>
   <div id="board"></div>
@@ -184,11 +254,27 @@ td,th{padding:5px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
 </div>
 
 <div id="trophy" class="hidden"><div class="card">🏆<br><span id="trophyText"></span></div></div>
+<div id="vegas" class="hidden" role="dialog" aria-label="אנימציית ניצחון"></div>
 <div id="backdrop"></div>
 <aside id="settings" aria-label="הגדרות">
  <button id="closeSettings">סגור ✕</button>
  <h2>⚙️ הגדרות</h2>
  <div class="hint">כל ההגדרות כאן. סגור את החלון והמסך פנוי למשחק.</div>
+
+ <h3>🧑 הפרופיל שלי</h3>
+ <div class="profileRow">
+  <img id="photoPreview" alt="תמונת השחקן שלי">
+  <div class="col">
+   <input type="text" id="profileName" placeholder="השם שלי" maxlength="20">
+   <label class="fileBtn" for="photoInput">📷 הוסף / החלף תמונה</label>
+   <input type="file" id="photoInput" accept="image/*" class="hidden">
+  </div>
+ </div>
+ <div class="setRow" style="margin-top:8px">
+  <button id="photoTokenBtn">התמונה כסמל שלי בלוח: כבוי</button>
+  <button id="photoRemoveBtn">הסר תמונה</button>
+ </div>
+ <div class="hint">התמונה נשמרת במכשיר הזה בלבד ומופיעה ליד שמך. במשחק אונליין החבר יראה את שמך ותמונה קטנה שלך.</div>
 
  <h3>מצב משחק</h3>
  <div class="setRow" id="modes">
@@ -199,12 +285,12 @@ td,th{padding:5px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
 
  <h3>גודל לוח</h3>
  <div class="setRow">
-  <button data-size="4">4×4</button><button data-size="5" class="on">5×5</button><button data-size="6">6×6</button>
+  <button data-size="3">3×3</button><button data-size="4">4×4</button><button data-size="5" class="on">5×5</button><button data-size="6">6×6</button><button data-size="7">7×7</button>
  </div>
 
  <h3>רצף מנצח</h3>
  <div class="setRow">
-  <button data-run="3">שלישייה</button><button data-run="4" class="on">רביעייה</button><button data-run="5">חמישייה</button>
+  <button data-run="3">שלישייה</button><button data-run="4" class="on">רביעייה</button><button data-run="5">חמישייה</button><button data-run="6">שישייה</button>
  </div>
 
  <div id="diffBlock">
@@ -277,6 +363,8 @@ td,th{padding:5px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
  <h3>המאזן שלי מול כל יריב</h3>
  <table><thead><tr><th>יריב</th><th>ניצחונות</th><th>הפסדים</th><th>תיקו</th></tr></thead>
  <tbody id="records"></tbody></table>
+ <div class="hint">התוצאות נשמרות במכשיר גם אחרי סגירה ועדכון גרסה — הן מתאפסות רק אם תלחץ על הכפתור.</div>
+ <div class="setRow" style="margin-top:6px"><button id="resetRecords">🗑️ איפוס התוצאות מול כל היריבים</button></div>
 </aside>
 
 <script>
@@ -295,6 +383,69 @@ function renderRecords(){
    ||`<tr><td colspan="4">עוד אין משחקים</td></tr>`;
   [...$("#records").rows].forEach((r,i)=>{const k=Object.keys(records)[i];if(k)r.cells[0].textContent=k;});
 }
+/* ================= player profile (name + photo) ================= */
+let profile={name:"",photo:"",thumb:"",usePhoto:false};
+try{profile={...profile,...JSON.parse(localStorage.getItem("xo-profile")||"{}")};}catch(e){}
+let oppPhoto="";
+function saveProfile(){try{localStorage.setItem("xo-profile",JSON.stringify(profile));}catch(e){}}
+function avatarHTML(photo,emoji){
+  return photo?`<img class="avatar" src="${photo}" alt="">`
+              :`<span class="avatar emoji">${emoji}</span>`;}
+function renderProfile(){
+  $("#meAvatar").innerHTML=avatarHTML(profile.photo,"🧑");
+  $("#oppAvatar").innerHTML=avatarHTML(oppPhoto,mode==="cpu"?"🤖":"👤");
+  $("#meNameLbl").textContent=profile.name||"אני";
+  $("#oppNameLbl").textContent=opponent||"יריב";
+  $("#meSymLbl").textContent=mySym;
+  $("#oppSymLbl").textContent=mySym==="X"?"O":"X";
+  const prev=$("#photoPreview");
+  prev.src=profile.photo||"data:image/svg+xml,"+encodeURIComponent(
+    "<svg xmlns='http://www.w3.org/2000/svg' width='76' height='76'><rect width='76' height='76' fill='#ffffff2a'/><text x='38' y='52' font-size='40' text-anchor='middle'>🧑</text></svg>");
+  $("#profileName").value=profile.name||"";
+  if($("#myName"))$("#myName").value=profile.name||"";
+  const tb=$("#photoTokenBtn");
+  tb.textContent="התמונה כסמל שלי בלוח: "+(profile.usePhoto&&profile.photo?"פעיל":"כבוי");
+  tb.classList.toggle("on",!!(profile.usePhoto&&profile.photo));
+  $("#photoRemoveBtn").disabled=!profile.photo;
+}
+function resizePhoto(file,maxSize,quality){
+  return new Promise((resolve,reject)=>{
+    const img=new Image(),url=URL.createObjectURL(file);
+    img.onload=()=>{URL.revokeObjectURL(url);
+      const s=Math.min(1,maxSize/Math.max(img.width,img.height));
+      const c=document.createElement("canvas");
+      c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      resolve(c.toDataURL("image/jpeg",quality));};
+    img.onerror=reject;img.src=url;});
+}
+function thumbFrom(dataUrl){
+  return new Promise(resolve=>{if(!dataUrl)return resolve("");
+    const img=new Image();
+    img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=96;
+      const s=Math.max(96/img.width,96/img.height);
+      c.getContext("2d").drawImage(img,(96-img.width*s)/2,(96-img.height*s)/2,img.width*s,img.height*s);
+      resolve(c.toDataURL("image/jpeg",.72));};
+    img.onerror=()=>resolve("");img.src=dataUrl;});
+}
+$("#photoInput").addEventListener("change",async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{profile.photo=await resizePhoto(f,256,.82);
+      profile.thumb=await thumbFrom(profile.photo);
+      saveProfile();renderProfile();draw();beep(880,.15);say("תמונה יפה! 📷");}
+  catch(err){say("לא הצלחתי לקרוא את התמונה");}});
+$("#photoRemoveBtn").onclick=()=>{profile.photo="";profile.thumb="";profile.usePhoto=false;
+  saveProfile();renderProfile();draw();};
+$("#photoTokenBtn").onclick=()=>{
+  if(!profile.photo){say("קודם הוסף תמונה 📷");return;}
+  profile.usePhoto=!profile.usePhoto;saveProfile();renderProfile();draw();beep(760,.1);};
+$("#profileName").addEventListener("input",e=>{
+  profile.name=e.target.value.trim();saveProfile();renderProfile();});
+$("#resetRecords").onclick=()=>{
+  if(!Object.keys(records).length){say("אין תוצאות לאפס");return;}
+  if(confirm("לאפס את כל התוצאות מול כל היריבים? אי אפשר לשחזר.")){
+    for(const k of Object.keys(records))delete records[k];
+    saveRecords();say("התוצאות אופסו 🗑️");beep(330,.2);}};
 function beep(f=600,d=.12){ if(!sound)return; try{
   const ctx=beep.ctx||(beep.ctx=new (window.AudioContext||window.webkitAudioContext)());
   if(ctx.state==="suspended")ctx.resume();
@@ -400,7 +551,12 @@ function lines(){const L=[];const idx=(r,c)=>r*size+c;
   for(let r=0;r+run<=size;r++)for(let c=0;c+run<=size;c++)L.push([...Array(run)].map((_,i)=>idx(r+i,c+i)));
   for(let r=0;r+run<=size;r++)for(let c=run-1;c<size;c++)L.push([...Array(run)].map((_,i)=>idx(r+i,c-i)));
   return L;}
-let LINES=lines();
+let LINES=lines(), LINES_BY_CELL=[];
+function rebuildLines(){LINES=lines();LINES_BY_CELL=Array.from({length:size*size},()=>[]);
+  LINES.forEach(L=>L.forEach(i=>LINES_BY_CELL[i].push(L)));}
+const ALLOWED_RUNS={3:[3],4:[3,4],5:[3,4,5],6:[4,5,6],7:[4,5,6]};
+function clampRun(){const a=ALLOWED_RUNS[size]||[4];
+  if(!a.includes(run))run=a.find(r=>r>=run)??a[a.length-1];}
 function winner(b){for(const L of LINES){const v=b[L[0]];if(v&&L.every(i=>b[i]===v))return{w:v,line:L};}return null;}
 function renderScore(){
   $("#scoreLine").textContent=`🏆 אליפות ראשון ל־3: אני ${champ.me} · יריב ${champ.opp}`+(streak>1?` · 🔥 רצף ${streak}`:"");}
@@ -427,10 +583,10 @@ function checkDaily(kind){
   if(ok){localStorage.setItem("xo-daily-done",key);renderDaily();
     say("האתגר היומי הושלם! 🎯🏆");jingle([784,988,1175,1568]);}}
 function reset(send=true){
-  LINES=lines();board=Array(size*size).fill("");turn="X";over=false;history=[];hintsLeft=3;renderScore();
+  clampRun();rebuildLines();board=Array(size*size).fill("");turn="X";over=false;history=[];hintsLeft=3;renderScore();
   opponent = mode==="cpu" ? (diff==="high"?"מחשב גבוה":"מחשב בינוני")
            : mode==="online" ? oppName : "שחקן שני במכשיר";
-  draw();status();
+  renderProfile();draw();status();
   if(send&&mode==="online"&&conn&&conn.open)conn.send({t:"reset",size,run});
   if(mode==="cpu"&&mySym==="O")setTimeout(cpuMove,450);startTimer();
 }
@@ -451,29 +607,86 @@ function threatCells(){
   return[...out];
 }
 function draw(winLine=[]){
-  const el=$("#board");el.style.gridTemplateColumns=`repeat(${size},1fr)`;el.innerHTML="";
+  const el=$("#board");el.dataset.size=size;el.style.gridTemplateColumns=`repeat(${size},1fr)`;el.innerHTML="";
   const threats=threatCells();
   board.forEach((v,i)=>{const d=document.createElement("div");
     d.className="cell "+v.toLowerCase()+(winLine.includes(i)?" win":"")+(threats.includes(i)?" threat":"");
-    d.textContent=v;d.onclick=()=>play(i);el.appendChild(d);});
+    if(v&&v===mySym&&profile.usePhoto&&profile.photo)
+      d.innerHTML=`<img class="token" src="${profile.photo}" alt="${v}">`;
+    else if(v&&v!==mySym&&mode==="online"&&oppPhoto)
+      d.innerHTML=`<img class="token" src="${oppPhoto}" alt="${v}">`;
+    else d.textContent=v;
+    d.onclick=()=>play(i);el.appendChild(d);});
 }
 function finish(res){
   over=true;
   const rec=records[opponent]||(records[opponent]={w:0,l:0,d:0});
   if(!res){rec.d++;streak=0;status("תיקו! 🤝");say("תיקו מכובד 🤝");beep(440,.25);}
-  else if(mode==="local"){status(`${res.w} ניצח! 🏆`);say(`${res.w} אלוף! 🏆`);jingle([660,880,1100]);}
+  else if(mode==="local"){status(`${res.w} ניצח! 🏆`);say(`${res.w} אלוף! 🏆`);jingle([660,880,1100]);
+    if(res.w===mySym)vegasWin();}
   else if(res.w===mySym){rec.w++;streak++;champ.me++;
     checkDaily("win");if(mode==="cpu"&&diff==="high")checkDaily("high");
     if(mode==="online")checkDaily("online");checkDaily("streak");
     status(`ניצחת! 🏆${streak>1?" 🔥 רצף "+streak:""}`);
     say(streak>1?`רצף ניצחונות ${streak}! 🔥`:"ניצחון! כל הכבוד 🏆");
-    jingle([660,880,1100,1320]);confetti();}
+    jingle([660,880,1100,1320]);confetti();vegasWin(champ.me>=3);}
   else{rec.l++;streak=0;champ.opp++;status("היריב ניצח");say("לא נורא, סיבוב חדש!");beep(220,.35);}
   saveRecords();draw(res?res.line:[]);renderScore();stopTimer();
   if(champ.me>=3||champ.opp>=3){
     $("#trophyText").textContent=champ.me>=3?"אלוף האליפות! 🏆":"היריב לקח את האליפות";
     $("#trophy").classList.remove("hidden");confetti();jingle([660,880,1100,1320,1760]);
     setTimeout(()=>{$("#trophy").classList.add("hidden");champ={me:0,opp:0};renderScore();},3400);}
+}
+/* ================= Las Vegas win animation (different style each time) ================= */
+const VEGAS_STYLES=["neon","slot","fireworks","jackpot","spotlight"];
+let lastVegas=localStorage.getItem("xo-last-vegas")||"", vegasTimer=null;
+function vegasWin(big=false){
+  const choices=VEGAS_STYLES.filter(s=>s!==lastVegas);
+  const style=choices[Math.floor(Math.random()*choices.length)];
+  lastVegas=style;try{localStorage.setItem("xo-last-vegas",style);}catch(e){}
+  const name=profile.name||"אלוף";
+  const box=$("#vegas");box.className=style;
+  const photo=profile.photo?`<img class="vPhoto" src="${profile.photo}" alt="">`:"";
+  const sub=big?"🏆 אלוף האליפות! 🏆":"🎰 ג'קפוט! ניצחת! 🎰";
+  let extra="";
+  if(style==="slot")extra=`<div class="reels">${[0,1,2].map(i=>
+    `<div class="reel" id="reel${i}"><div class="strip">${["7","🍒","💎","⭐","7"].map(s=>`<span>${s}</span>`).join("")}</div></div>`).join("")}</div>`;
+  if(style==="spotlight")extra=`<div class="beam" style="left:6%"></div><div class="beam" style="right:6%;animation-delay:-1.3s"></div>`;
+  box.innerHTML=extra+`<div class="stage">${photo}<div class="vName"></div><div class="vSub">${sub}</div><div class="tapHint">גע כדי לסגור</div></div>`;
+  box.querySelector(".vName").textContent=name+"!";
+  if(style==="fireworks"){
+    const colors=["#ff2e88","#4cc9f0","#ffd700","#2ed573","#ff70a6","#ffffff"];
+    for(let burst=0;burst<7;burst++)setTimeout(()=>{
+      const cx=12+Math.random()*76,cy=12+Math.random()*45;
+      for(let i=0;i<26;i++){const p=document.createElement("div");p.className="fw";
+        const a=i/26*Math.PI*2,dist=60+Math.random()*130;
+        p.style.left=cx+"%";p.style.top=cy+"%";
+        p.style.width=p.style.height=(5+Math.random()*5)+"px";
+        p.style.background=colors[i%colors.length];
+        p.style.boxShadow=`0 0 10px ${colors[i%colors.length]}`;
+        p.style.setProperty("--dx",Math.cos(a)*dist+"px");
+        p.style.setProperty("--dy",Math.sin(a)*dist+"px");
+        box.appendChild(p);setTimeout(()=>p.remove(),1250);}
+      beep(140+Math.random()*120,.3);
+    },burst*380);}
+  if(style==="jackpot"){
+    for(let i=0;i<46;i++){const c=document.createElement("div");c.className="coin";
+      c.textContent=["🪙","💰","⭐","💎"][i%4];
+      c.style.left=Math.random()*96+"%";
+      c.style.animationDuration=(1.6+Math.random()*2.2)+"s";
+      c.style.animationDelay=(Math.random()*.9)+"s";
+      box.appendChild(c);setTimeout(()=>c.remove(),5200);}
+    [0,1,2,3,4,5,6,7].forEach(i=>setTimeout(()=>beep(1320+i*160,.12),i*130));}
+  if(style==="slot"){
+    [0,1,2].forEach(i=>setTimeout(()=>{
+      const r=$("#reel"+i);if(r)r.classList.add("stop");beep(880+i*220,.2);},700+i*550));
+    setTimeout(()=>jingle([784,988,1175,1568]),2400);}
+  if(style==="neon")jingle([523,659,784,1047,1319,1568]);
+  if(style==="spotlight")jingle([392,523,659,784,1047]);
+  if(style==="fireworks")setTimeout(()=>jingle([659,880,1100,1320]),600);
+  clearTimeout(vegasTimer);
+  vegasTimer=setTimeout(()=>box.classList.add("hidden"),big?5200:4200);
+  box.onclick=()=>{clearTimeout(vegasTimer);box.classList.add("hidden");};
 }
 function confetti(){
   for(let i=0;i<36;i++){const p=document.createElement("div");p.className="particle";
@@ -511,19 +724,39 @@ function play(i,remote=false){
 }
 function scoreMove(b,i,sym){
   const opp=sym==="X"?"O":"X";let s=0;
-  for(const L of LINES){if(!L.includes(i))continue;
+  for(const L of (LINES_BY_CELL[i]||[])){
     const mine=L.filter(j=>b[j]===sym).length, theirs=L.filter(j=>b[j]===opp).length;
     if(theirs===0)s+=Math.pow(10,mine);
     if(mine===0)s+=Math.pow(10,theirs)*0.9;}
   const c=(size-1)/2,r=Math.floor(i/size),col=i%size;
   return s+(size-Math.abs(r-c)-Math.abs(col-c));
 }
+function winsAt(i,sym){return (LINES_BY_CELL[i]||[]).some(L=>
+  L.every(j=>j===i||board[j]===sym));}
+function minimax(b,isMax,sym,depth){
+  const res=winner(b);
+  if(res)return res.w===sym?10-depth:depth-10;
+  if(b.every(Boolean))return 0;
+  let best=isMax?-Infinity:Infinity;
+  for(let i=0;i<b.length;i++){if(b[i])continue;
+    b[i]=isMax?sym:(sym==="X"?"O":"X");
+    const v=minimax(b,!isMax,sym,depth+1);b[i]="";
+    best=isMax?Math.max(best,v):Math.min(best,v);}
+  return best;
+}
 function cpuMove(){
   if(over)return;const sym=mySym==="X"?"O":"X";
   const empty=board.map((v,i)=>v?"":i).filter(v=>v!=="");
   let pick;
-  const winNow=empty.find(i=>{board[i]=sym;const w=winner(board);board[i]="";return w;});
-  const block=empty.find(i=>{board[i]=mySym;const w=winner(board);board[i]="";return w;});
+  if(size===3&&diff==="high"){
+    let best=-Infinity;
+    for(const i of empty){board[i]=sym;
+      const v=minimax(board,false,sym,0);board[i]="";
+      if(v>best){best=v;pick=i;}}
+    place(pick,sym);return;
+  }
+  const winNow=empty.find(i=>winsAt(i,sym));
+  const block=empty.find(i=>winsAt(i,mySym));
   if(diff==="high"||Math.random()<.75){
     pick=winNow??block??empty.sort((a,b)=>scoreMove(board,b,sym)-scoreMove(board,a,sym))[0];
     if(diff==="medium"&&Math.random()<.3)pick=empty[Math.floor(Math.random()*empty.length)];
@@ -532,14 +765,17 @@ function cpuMove(){
 }
 
 /* ================= online via PeerJS ================= */
-function myName(){return $("#myName").value.trim()||"שחקן";}
+function myName(){return profile.name||$("#myName").value.trim()||"שחקן";}
+$("#myName").addEventListener("input",e=>{
+  profile.name=e.target.value.trim();saveProfile();renderProfile();});
 function setupConn(c){
   conn=c;
   conn.on("open",()=>{onlineReady=true;
-    conn.send({t:"hello",name:myName(),size,run});
+    conn.send({t:"hello",name:myName(),photo:profile.thumb||"",size,run});
     $("#chatPanel").classList.remove("hidden");openSettings(false);status();});
   conn.on("data",d=>{
     if(d.t==="hello"){oppName=d.name||"חבר";
+      oppPhoto=(typeof d.photo==="string"&&d.photo.startsWith("data:image/")&&d.photo.length<60000)?d.photo:"";
       if(!isHost){size=d.size;run=d.run;syncButtons();}
       opponent=oppName;reset(false);status(`משחק מול ${oppName}`);say(`שלום ${oppName}! 👋`);}
     if(d.t==="move")play(d.i,true);
@@ -597,20 +833,21 @@ $$(".quick").forEach(b=>b.onclick=()=>sendChat(b.textContent));
 /* ================= controls (in settings) ================= */
 function syncButtons(){
   $$("[data-size]").forEach(b=>b.classList.toggle("on",+b.dataset.size===size));
-  $$("[data-run]").forEach(b=>{b.classList.toggle("on",+b.dataset.run===run);b.disabled=+b.dataset.run>size;});
+  $$("[data-run]").forEach(b=>{b.classList.toggle("on",+b.dataset.run===run);
+    b.disabled=!(ALLOWED_RUNS[size]||[]).includes(+b.dataset.run);});
   $$("[data-sym]").forEach(b=>b.classList.toggle("on",b.dataset.sym===mySym));
   $$("[data-diff]").forEach(b=>b.classList.toggle("on",b.dataset.diff===diff));
   $$("#modes [data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===mode));
 }
 $$("#modes [data-mode]").forEach(b=>b.onclick=()=>{
-  mode=b.dataset.mode;syncButtons();
+  mode=b.dataset.mode;if(mode!=="online")oppPhoto="";syncButtons();
   $("#onlinePanel").classList.toggle("hidden",mode!=="online");
   $("#diffBlock").classList.toggle("hidden",mode!=="cpu");
   if(mode!=="online")$("#chatPanel").classList.add("hidden");
   reset(false);
   if(mode!=="online")openSettings(false);
 });
-$$("[data-size]").forEach(b=>b.onclick=()=>{size=+b.dataset.size;if(run>size)run=size;syncButtons();reset();});
+$$("[data-size]").forEach(b=>b.onclick=()=>{size=+b.dataset.size;clampRun();syncButtons();reset();});
 $$("[data-run]").forEach(b=>b.onclick=()=>{run=+b.dataset.run;syncButtons();reset();});
 $$("[data-diff]").forEach(b=>b.onclick=()=>{diff=b.dataset.diff;syncButtons();reset(false);});
 $$("[data-sym]").forEach(b=>b.onclick=()=>{if(mode==="online")return;mySym=b.dataset.sym;syncButtons();reset(false);});
@@ -698,7 +935,7 @@ if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch((
 
 /* ================= start ================= */
 setWorld(world,false);
-renderRecords();renderDaily();syncButtons();reset(false);
+renderRecords();renderDaily();syncButtons();renderProfile();reset(false);
 say("שלום! גע ביצורים הצפים, 🎲 לעולם חדש");
 </script>
 </body>
