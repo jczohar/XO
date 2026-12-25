@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>XO-Zohar גרסה 25-12-2026 - 17</title>
-<!-- VERSION: XO-Zohar גרסה 25-12-2026 - 17 | בכל עדכון: עדכן תאריך שינוי אחרון (DD-MM-YYYY), הגדל nn באחד, ועדכן CACHE ב-sw.js לאותו מספר. -->
+<title>XO-Zohar גרסה 25-12-2026 - 19</title>
+<!-- VERSION: XO-Zohar גרסה 25-12-2026 - 19 | בכל עדכון: עדכן תאריך שינוי אחרון (DD-MM-YYYY), הגדל nn באחד, ועדכן CACHE ב-sw.js לאותו מספר. -->
 <meta name="theme-color" content="#0b1026">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -156,6 +156,13 @@ body.settings-open .prop,body.settings-open #character{pointer-events:none!impor
 #onlineCodeBig{font-size:44px;font-weight:900;letter-spacing:8px;color:#fff;line-height:1.15;direction:ltr}
 #onlineBanner .setRow{justify-content:center;margin-top:6px}
 #onlineBanner button{flex:0 1 auto;padding:11px 18px;font-size:16px;font-weight:800}
+.joinBox{margin-top:10px;padding-top:10px;border-top:2px dashed #ffb70388}
+.joinBox .joinTitle{font-weight:900;color:#ffe66d;margin-bottom:6px}
+.joinRow{display:flex;gap:6px;align-items:stretch}
+.joinRow input{flex:1;min-width:0;border:0;border-radius:999px;padding:12px 14px;font-size:18px;font-weight:800;text-align:center;direction:ltr;text-transform:uppercase}
+.joinRow button{flex:0 0 auto;background:linear-gradient(180deg,#7CFC9B,#2ed573);color:#063d1e}
+#onlinePanel .onlineChoice{border:2px solid #ffb70366;border-radius:16px;padding:10px;margin-top:8px;background:#ffffff10}
+#onlinePanel .onlineChoice b{display:block;margin-bottom:6px;color:#ffe66d}
 #roomInfo{text-align:center;font-weight:800;margin-top:8px;color:#ffd166;min-height:22px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:5px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
@@ -267,7 +274,7 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
 
 <div class="wrap">
  <div class="topbar">
-  <h1 dir="auto">XO-<span class="zohar">Zohar</span> <span class="verSmall">גרסה 25-12-2026 - 17</span></h1>
+  <h1 dir="auto">XO-<span class="zohar">Zohar</span> <span class="verSmall">גרסה 25-12-2026 - 19</span></h1>
   <div class="topActions">
    <button id="settingsBtn" title="הגדרות" aria-label="הגדרות">⚙️</button>
    <button id="worldBtn" title="עולם חדש">🎲</button>
@@ -289,7 +296,15 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
    <div id="onlineCodeBig"></div>
    <div class="setRow">
     <button id="onlineShareBtn" class="hidden">📤 שתף הזמנה לחבר</button>
-    <button id="onlineRetryBtn" class="hidden">🔁 נסה שוב</button>
+    <button id="onlineRetryBtn" class="hidden">🔁 נסה שוב עם אותו קוד</button>
+    <button id="onlineNewCodeBtn" class="hidden">🆕 קוד חדש</button>
+   </div>
+   <div class="joinBox">
+    <div class="joinTitle">או הצטרף לחדר של חבר — בלי WhatsApp:</div>
+    <div class="joinRow">
+     <input id="bannerJoinCode" placeholder="הקלד קוד מחבר" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" aria-label="הקלד קוד מחבר">
+     <button id="bannerJoinBtn">הצטרף</button>
+    </div>
    </div>
   </div>
   <div id="boardZone"><div id="board"></div></div>
@@ -374,14 +389,21 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
  <div id="onlinePanel" class="hidden">
   <h3>חדר אונליין</h3>
   <div class="setRow"><input id="myName" placeholder="השם שלי" maxlength="20"></div>
-  <div class="setRow" style="margin-top:6px"><button id="hostBtn">פתח חדר</button></div>
-  <div class="setRow" style="margin-top:6px">
-   <input id="joinCode" placeholder="קוד חדר" maxlength="6" style="text-transform:uppercase">
-   <button id="joinBtn">הצטרף</button>
+  <div class="onlineChoice">
+   <b>1. פתח חדר שלי</b>
+   <div class="setRow"><button id="hostBtn">פתח חדר וקבל קוד</button></div>
+  </div>
+  <div class="onlineChoice">
+   <b>2. הצטרף לחדר של חבר</b>
+   <div class="joinRow">
+    <input id="joinCode" placeholder="הקלד קוד מחבר" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" aria-label="הקלד קוד מחבר">
+    <button id="joinBtn">הצטרף</button>
+   </div>
+   <div class="hint" style="margin-top:6px">אפשר להקליד קוד שנמסר בטלפון, או להדביק את כל הודעת ההזמנה / הקישור.</div>
   </div>
   <div id="roomInfo"></div>
   <div class="setRow" style="margin-top:6px"><button id="shareBtn" class="hidden">📤 שתף הזמנה לחבר</button></div>
-  <div class="hint">המארח פותח חדר ושולח את הקוד לחבר. שניכם משחקים מאותו קישור, והצ'אט מופיע מתחת ללוח.</div>
+  <div class="hint">המארח פותח חדר ומוסר את הקוד לחבר — ב־WhatsApp, בטלפון או פנים אל פנים. החבר מקליד את הקוד כאן או במסך הראשי ולוחץ הצטרף. שניכם חייבים להיות באותה גרסה, והמארח נשאר במשחק.</div>
  </div>
 
  <h3>🌍 עולמות לפי עונות השנה</h3>
@@ -465,9 +487,10 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
  <h3>👥 איך מזמינים חבר למשחק?</h3>
  <div class="help"><ol>
   <li>בחר <b>אונליין עם חבר</b> — החדר נפתח מיד והקוד מופיע בגדול במסך הראשי.</li>
-  <li>אין צורך בלחיצה נוספת. אם החיבור נכשל, יופיע כפתור <b>🔁 נסה שוב</b>.</li>
-  <li>לחץ <b>📤 שתף הזמנה לחבר</b> ושלח ב־WhatsApp, או שלח לו את הקוד והקישור למשחק.</li>
-  <li>החבר פותח את קישור ההזמנה ומתחבר אוטומטית, או נכנס להגדרות ⚙️ ← אונליין עם חבר, מקליד את הקוד ולוחץ <b>הצטרף</b>.</li>
+  <li>אין צורך בלחיצה נוספת. אם החיבור נכשל, כפתור <b>🔁 נסה שוב עם אותו קוד</b> מחבר מחדש וממתין לחבר עם אותו קוד ששלחת — הקוד משתנה רק אם תלחץ במפורש <b>🆕 קוד חדש</b>.</li>
+  <li>לחץ <b>📤 שתף הזמנה לחבר</b> ושלח ב־WhatsApp, או פשוט מסור לחבר את הקוד בטלפון.</li>
+  <li><b>הצטרפות בקוד ידני (בלי WhatsApp):</b> החבר לוחץ <b>אונליין עם חבר</b>, ובמסך הראשי מתחת לקוד מקליד בשדה <b>הקלד קוד מחבר</b> את הקוד שמסרת לו ולוחץ <b>הצטרף</b>. אותו שדה נמצא גם בהגדרות ⚙️ ← חדר אונליין ← הצטרף לחדר של חבר. אפשר גם להדביק את כל הודעת ההזמנה או הקישור — המשחק יחלץ את הקוד לבד.</li>
+  <li>אם החבר פותח את קישור ההזמנה, הוא מתחבר אוטומטית בלי להקליד.</li>
   <li>שניכם חייבים להיות באותו קישור, והמארח נשאר במשחק עד הסוף.</li>
  </ol></div>
 
@@ -481,7 +504,7 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
 </aside>
 
 <script>
-const VERSION="XO-Zohar גרסה 25-12-2026 - 17"; // VERSION: update date + increment nn on every change; keep sw.js CACHE in sync.
+const VERSION="XO-Zohar גרסה 25-12-2026 - 19"; // VERSION: update date + increment nn on every change; keep sw.js CACHE in sync.
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 /* All game settings persist in localStorage ("xo-settings") and are
@@ -986,7 +1009,7 @@ function chromeReserve(chatOpen,bannerOpen){
   /* topbar+world+round+player+timer+actions+padding+margins (fixed CSS heights) */
   let r=innerHeight<=420?152:short?222:314;
   if(chatOpen)r+=short?72:146;
-  if(bannerOpen)r+=short?118:138;
+  if(bannerOpen)r+=short?190:216;
   return r;}
 function fitLayout(force=false){
   const boardEl=$("#board");if(!boardEl)return;
@@ -1302,27 +1325,43 @@ function setupConn(c){
     }
     if(d.t==="chat"){addChat(oppName,d.text);say("הודעה מהיריב 💬");}
   });
-  conn.on("close",()=>{onlineReady=false;showOnlineBanner("החבר התנתק 😕 לחץ נסה שוב כדי לפתוח חדר חדש","",true);status("החבר התנתק");});
+  conn.on("close",()=>{onlineReady=false;const c=currentCode||(isHost?hostCode:lastJoinCode);showOnlineBanner(isHost?`החבר התנתק 😕 ממתין לחבר עם אותו קוד ${c} — לחץ נסה שוב כדי להתחבר מחדש`:`החיבור לחדר ${c} נותק 😕 לחץ נסה שוב כדי לנסות שוב את אותו קוד`,c,true);status("החבר התנתק");});
 }
 let onlineBusy=false,onlineTimer=null,lastJoinCode="",joinAttempt=0,hostCode="";
 const CODE_ALPHABET="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function normalizeCode(c){return (c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");}
 function validCode(c){return c.length===4&&[...c].every(ch=>CODE_ALPHABET.includes(ch));}
+/* Accept a typed code, a full invite message, or an invite link. */
+function extractCode(input){
+  const raw=String(input||"").trim();if(!raw)return"";
+  const room=raw.match(/[?&#]room=([A-Za-z0-9-]+)/);
+  if(room)return normalizeCode(room[1]);
+  const labelled=raw.match(/(?:הקוד|קוד החדר|קוד)\s*[:：]?\s*([A-Za-z0-9][A-Za-z0-9\s-]{2,10})/);
+  if(labelled){const c=normalizeCode(labelled[1]).slice(0,4);if(validCode(c))return c;}
+  const compact=normalizeCode(raw);
+  if(validCode(compact))return compact;
+  const tokens=raw.toUpperCase().split(/[^A-Z0-9]+/).filter(t=>validCode(t));
+  if(tokens.length)return tokens[tokens.length-1];
+  return compact;
+}
 function showOnlineBanner(msg,code="",retry=false){
+  /* הקוד משתנה רק בלחיצה מפורשת על "קוד חדש" — נסה שוב תמיד שומר על אותו קוד */
   $("#onlineBanner").classList.remove("hidden");
   $("#onlineBannerMsg").textContent=msg;
   $("#onlineCodeBig").textContent=code;
   $("#onlineShareBtn").classList.toggle("hidden",!code||!isHost);
   $("#onlineRetryBtn").classList.toggle("hidden",!retry);
+  $("#onlineNewCodeBtn").classList.toggle("hidden",!(isHost&&(code||hostCode)));
   $("#roomInfo").textContent=code?`קוד החדר שלך: ${code} — שלח אותו לחבר`:msg;
   $("#shareBtn").classList.toggle("hidden",!code||!isHost);
   fitLayout(true);}
 function hideOnlineBanner(){$("#onlineBanner").classList.add("hidden");fitLayout(true);}
-function onlineError(msg){
+function onlineError(msg,keepCode=""){
   onlineBusy=false;clearTimeout(onlineTimer);
   if(peer){try{peer.destroy();}catch(e){}peer=null;}
-  currentCode="";
-  showOnlineBanner(msg,"",true);status(msg);}
+  /* לא מוחקים את הקוד: "נסה שוב" מתחבר מחדש עם אותו קוד וממתין לחבר */
+  currentCode=keepCode||currentCode||(isHost?hostCode:lastJoinCode);
+  showOnlineBanner(msg,currentCode,true);status(msg);}
 function peerUnavailable(){
   return typeof Peer==="undefined";}
 /* When the host switches to WhatsApp to send the code, the phone may drop
@@ -1335,50 +1374,64 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)hostReconn
 window.addEventListener("pageshow",hostReconnect);
 window.addEventListener("focus",hostReconnect);
 window.addEventListener("online",hostReconnect);
-function hostRoom(){
+function newHostCode(exclude=""){
+  let c="";do{c=Array.from({length:4},()=>CODE_ALPHABET[Math.floor(Math.random()*CODE_ALPHABET.length)]).join("");}while(c===exclude);
+  return c;}
+function hostRoom(forceNew=false){
   if(onlineBusy||onlineReady)return;
-  onlineBusy=true;isHost=true;mySym="X";roundIndex=0;currentCode="";lastJoinCode="";
+  onlineBusy=true;isHost=true;mySym="X";roundIndex=0;lastJoinCode="";
+  /* שומר על אותו קוד בכל ניסיון חוזר; קוד חדש רק בלחיצה מפורשת */
+  const reusedCode=!forceNew&&validCode(hostCode);
+  if(forceNew||!validCode(hostCode))hostCode=newHostCode(forceNew?hostCode:"");
+  const code=hostCode;currentCode=code;
   syncButtons();reset(false);openSettings(false);
-  showOnlineBanner("פותח חדר… רגע אחד ⏳");
-  if(peerUnavailable()){onlineError("לא הצלחתי לטעון את שירות האונליין. בדוק אינטרנט ולחץ נסה שוב 🔁");return;}
+  showOnlineBanner(`ממתין לחבר עם אותו קוד ${code} — מתחבר מחדש… ⏳`,code);
+  if(peerUnavailable()){onlineError(`לא הצלחתי לטעון את שירות האונליין. בדוק אינטרנט ולחץ נסה שוב — תישאר עם אותו קוד ${code} 🔁`,code);return;}
   if(peer){try{peer.destroy();}catch(e){}}
-  const code=Array.from({length:4},()=>CODE_ALPHABET[Math.floor(Math.random()*CODE_ALPHABET.length)]).join("");
-  hostCode=code;
-  try{peer=new Peer("zohar-xo-"+code);}catch(e){onlineError("פתיחת החדר נכשלה. לחץ נסה שוב 🔁");return;}
+  let opened=false;
+  try{peer=new Peer("zohar-xo-"+code);}catch(e){onlineError(`פתיחת החדר נכשלה. לחץ נסה שוב — תישאר עם אותו קוד ${code} 🔁`,code);return;}
   clearTimeout(onlineTimer);
-  onlineTimer=setTimeout(()=>{if(!currentCode)onlineError("החיבור לשרת האונליין מתעכב. בדוק אינטרנט ולחץ נסה שוב 🔁");},15000);
-  peer.on("open",()=>{onlineBusy=false;clearTimeout(onlineTimer);currentCode=code;
+  onlineTimer=setTimeout(()=>{if(!opened)onlineError(`החיבור לשרת האונליין מתעכב. בדוק אינטרנט ולחץ נסה שוב — תישאר עם אותו קוד ${code} 🔁`,code);},15000);
+  peer.on("open",()=>{opened=true;onlineBusy=false;clearTimeout(onlineTimer);currentCode=code;
     showOnlineBanner("החדר פתוח! שלח לחבר את הקוד או את ההזמנה, וחזור למשחק 👇",code);
     status();say(`החדר פתוח! הקוד שלך ${code} 👥`);});
   peer.on("connection",setupConn);
   peer.on("error",e=>{
-    if(e&&e.type==="unavailable-id"){onlineBusy=false;hostRoom();return;}
     if(onlineReady)return;
+    if(e&&e.type==="unavailable-id"&&!opened&&!reusedCode){onlineBusy=false;hostCode="";hostRoom();return;} /* קוד חדש שטרם הוצג/נשלח ותפוס במקרה */
+    if(e&&e.type==="unavailable-id"){
+      /* הקוד כבר נשלח לחבר — לא מחליפים אותו בשקט; ממתינים/מנסים שוב, או קוד חדש במפורש */
+      onlineError(`הקוד ${code} עדיין תפוס מהחיבור הקודם. המתן רגע ולחץ נסה שוב עם אותו קוד, או לחץ קוד חדש אם תרצה להחליף 🔁`,code);return;}
     /* transient broker errors: try reconnecting before giving up */
     if(peer&&peer.disconnected){hostReconnect();return;}
-    onlineError("שגיאת חיבור לאונליין. בדוק אינטרנט ולחץ נסה שוב 🔁");});
+    onlineError(`שגיאת חיבור לאונליין. בדוק אינטרנט ולחץ נסה שוב — תישאר עם אותו קוד ${code} 🔁`,code);});
   peer.on("disconnected",()=>{
     if(onlineReady)return;
-    if(currentCode)showOnlineBanner("החיבור לשרת נותק לרגע — מחבר מחדש, הקוד נשאר אותו קוד ⏳",currentCode);
+    if(currentCode)showOnlineBanner(`החיבור לשרת נותק לרגע — ממתין לחבר עם אותו קוד ${currentCode}, מחבר מחדש ⏳`,currentCode,true);
     setTimeout(hostReconnect,800);});
 }
-function joinRoom(code,attempt=0){
-  code=normalizeCode(code);
-  if(!code){showOnlineBanner("הקלד קוד חדר בהגדרות ⚙️ ואז לחץ הצטרף","",false);return;}
-  if(!validCode(code)){showOnlineBanner(`הקוד "${code}" לא תקין — קוד חדר הוא 4 אותיות/ספרות. בדוק והקלד שוב בהגדרות ⚙️`,"",false);return;}
-  if(attempt===0&&(onlineBusy||onlineReady))return;
+function joinRoom(input,attempt=0){
+  const code=extractCode(input);
+  if(!code){showOnlineBanner("הקלד קוד מחבר בשדה שלמטה ואז לחץ הצטרף 👇","",false);return;}
+  if(!validCode(code)){showOnlineBanner(`הקוד "${code}" לא תקין — קוד חדר הוא 4 אותיות/ספרות. בדוק והקלד שוב בשדה שלמטה 👇`,"",false);return;}
+  if(attempt===0&&onlineReady)return;
+  if(attempt===0){/* manual join overrides a waiting/opening host room */
+    onlineBusy=false;clearTimeout(onlineTimer);
+    $("#joinCode").value=code;$("#bannerJoinCode").value=code;
+    mode="online";saveSettings();syncButtons();
+    $("#onlinePanel").classList.remove("hidden");$("#diffBlock").classList.add("hidden");}
   onlineBusy=true;isHost=false;mySym="O";roundIndex=0;currentCode=code;lastJoinCode=code;joinAttempt=attempt;
   syncButtons();if(attempt===0)reset(false);openSettings(false);
   showOnlineBanner(attempt?`עדיין מחפש את חדר ${code}… ניסיון ${attempt+1} ⏳ (ודא שהחבר חזר למשחק)`:`מתחבר לחדר ${code}… ⏳`,code);
-  if(peerUnavailable()){onlineError("לא הצלחתי לטעון את שירות האונליין. בדוק אינטרנט ולחץ נסה שוב 🔁");return;}
+  if(peerUnavailable()){onlineError(`לא הצלחתי לטעון את שירות האונליין. בדוק אינטרנט ולחץ נסה שוב עם אותו קוד ${code} 🔁`,code);return;}
   if(peer){try{peer.destroy();}catch(e){}}
-  try{peer=new Peer();}catch(e){onlineError("ההצטרפות נכשלה. לחץ נסה שוב 🔁");return;}
+  try{peer=new Peer();}catch(e){onlineError(`ההצטרפות נכשלה. לחץ נסה שוב עם אותו קוד ${code} 🔁`,code);return;}
   clearTimeout(onlineTimer);
   const retryOrFail=()=>{
     if(onlineReady)return;
     if(attempt<9){onlineBusy=false;clearTimeout(onlineTimer);
       onlineTimer=setTimeout(()=>joinRoom(code,attempt+1),2500+attempt*1200);}
-    else onlineError(`לא נמצא חדר ${code}. או שהקוד שגוי, או שהמארח לא במשחק עכשיו. בקש ממנו לפתוח חדר, לחזור למשחק, ולשלוח קוד חדש — ואז לחץ נסה שוב 🔁`);};
+    else onlineError(`עדיין לא נמצא חדר ${code}. או שהקוד שגוי, או שהמארח לא חזר למשחק עדיין. לחץ נסה שוב כדי להמשיך להמתין לאותו קוד ${code} 🔁`,code);};
   onlineTimer=setTimeout(retryOrFail,9000);
   peer.on("open",()=>setupConn(peer.connect("zohar-xo-"+code,{reliable:true})));
   peer.on("error",e=>{
@@ -1388,10 +1441,18 @@ function joinRoom(code,attempt=0){
 }
 $("#hostBtn").onclick=()=>hostRoom();
 $("#joinBtn").onclick=()=>joinRoom($("#joinCode").value);
-$("#onlineRetryBtn").onclick=()=>{onlineBusy=false;if(!isHost&&lastJoinCode)joinRoom(lastJoinCode);else hostRoom();};
+$("#bannerJoinBtn").onclick=()=>joinRoom($("#bannerJoinCode").value);
+[["#joinCode","#joinBtn"],["#bannerJoinCode","#bannerJoinBtn"]].forEach(([inp,btn])=>{
+  $(inp).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$(btn).click();}});});
+$("#onlineRetryBtn").onclick=()=>{onlineBusy=false;clearTimeout(onlineTimer);
+  if(!isHost&&lastJoinCode)joinRoom(lastJoinCode); /* אורח: ממשיך לנסות את אותו קוד */
+  else hostRoom(false);}; /* מארח: מתחבר מחדש עם אותו קוד וממתין לחבר */
+$("#onlineNewCodeBtn").onclick=()=>{onlineBusy=false;onlineReady=false;clearTimeout(onlineTimer);
+  if(peer){try{peer.destroy();}catch(e){}peer=null;}
+  hostRoom(true);}; /* רק כאן הקוד משתנה */
 async function shareInvite(){
   if(!currentCode)return;
-  const link=location.origin+location.pathname+"?room="+currentCode+"&v=17";
+  const link=location.origin+location.pathname+"?room="+currentCode+"&v=19";
   const text=`בוא נשחק X O! 🎲 פתח את הקישור — המשחק יחבר אותך לחדר שלי אוטומטית. הקוד: ${currentCode}\n${link}`;
   try{if(navigator.share)await navigator.share({title:VERSION,text,url:link});
       else{await navigator.clipboard.writeText(text);say("ההזמנה הועתקה — הדבק ושלח לחבר 📤");}}
@@ -1399,7 +1460,7 @@ async function shareInvite(){
 $("#shareBtn").onclick=shareInvite;
 $("#onlineShareBtn").onclick=shareInvite;
 (function(){const q=new URLSearchParams(location.search).get("room");
-  if(q){$("#joinCode").value=normalizeCode(q);
+  if(q){$("#joinCode").value=extractCode(q);$("#bannerJoinCode").value=extractCode(q);
     mode="online";saveSettings();syncButtons();
     $("#onlinePanel").classList.remove("hidden");$("#diffBlock").classList.add("hidden");
     setTimeout(()=>joinRoom(q),300);}})();
