@@ -83,8 +83,14 @@ button:active{transform:scale(.95)}
 #board[data-size="7"]{gap:5px}
 #board[data-size="7"] .cell{font-size:clamp(22px,7vw,44px);border-radius:12px}
 @keyframes winPulse{from{transform:scale(1)}to{transform:scale(1.07)}}
-.actionRow{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-.actionRow button{padding:9px 16px;font-size:15px}
+.actionRow{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap;align-items:center}
+.actionRow button{padding:9px 16px;font-size:15px;transition:all .25s ease}
+.actionRow button:disabled{opacity:.32;filter:grayscale(.7);cursor:not-allowed}
+#newBtn.bigNew{flex:1 1 100%;max-width:560px;padding:18px 24px;font-size:26px;font-weight:900;color:#231900;
+ background:linear-gradient(180deg,#ffe66d,#ffb703 55%,#fb8500);border-radius:999px;
+ box-shadow:0 0 0 3px #fff8,0 0 34px #ffb703cc,0 14px 30px #000a;animation:newPulse .6s ease infinite alternate}
+@keyframes newPulse{from{transform:scale(1)}to{transform:scale(1.045)}}
+#roundInfo{text-align:center;font-size:14px;font-weight:800;color:#ffe66d;text-shadow:0 1px 6px #000;margin:0 0 6px;min-height:20px}
 .hidden{display:none!important}
 /* chat (online only, compact under board) */
 #chatPanel{margin:12px auto 0;width:min(97vw,560px);background:#00000066;border-radius:16px;padding:8px;box-shadow:inset 0 0 0 1.5px #ffffff33}
@@ -212,6 +218,7 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
 
  <div id="game">
   <div id="status"></div>
+  <div id="roundInfo"></div>
   <div id="playerBar">
    <div class="pSide"><span id="meAvatar"></span><span class="pName" id="meNameLbl">אני</span><span class="pSym" id="meSymLbl">X</span></div>
    <div id="vsBadge">VS</div>
@@ -327,6 +334,15 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
  </div>
  <div class="hint" id="installHint">באנדרואיד: תפריט Chrome ⋮ ← התקנת אפליקציה. באייפון: Safari ← שיתוף ← הוספה למסך הבית.</div>
 
+ <h3>♟️ מי מתחיל ומי X / מי O?</h3>
+ <div class="help">
+  <b>X תמיד עושה את המהלך הראשון</b> בכל סיבוב — לכן חשוב מי X.
+  <br><b>אונליין:</b> בסיבוב הראשון <b>המארח (פותח החדר) הוא X ומתחיל</b>, והחבר שהצטרף הוא O.
+  בכל סיבוב חדש הסמלים <b>מתחלפים</b>: מי שהיה O הופך ל־X ומתחיל, ולהפך — ככה המתחיל מתחלף בתורו ושניכם מתחילים לסירוגין.
+  <br><b>מול המחשב ובשניים במכשיר:</b> אותו כלל — הסמלים מתחלפים בכל סיבוב חדש. בחירת X/O בהגדרות קובעת רק את הסיבוב הראשון.
+  <br>מעל הלוח תמיד כתוב מי X, מי O ומי מתחיל את הסיבוב.
+ </div>
+
  <h3>👥 איך מזמינים חבר למשחק?</h3>
  <div class="help"><ol>
   <li>בחר למעלה <b>אונליין עם חבר</b> וכתוב את שמך.</li>
@@ -375,6 +391,8 @@ let board=[], turn="X", over=false, history=[], opponent="מחשב בינוני"
 let peer=null, conn=null, isHost=false, onlineReady=false, oppName="חבר";
 let soundTheme="classic", fastMode=false, hintsLeft=3, currentCode="";
 let champ={me:0,opp:0};
+let roundIndex=0, cpuTimer=null, pendingUndo=null;
+const oppSym=()=>mySym==="X"?"O":"X";
 const records=JSON.parse(localStorage.getItem("xo-records")||"{}");
 function saveRecords(){localStorage.setItem("xo-records",JSON.stringify(records));renderRecords();}
 function renderRecords(){
@@ -397,7 +415,8 @@ function renderProfile(){
   $("#meNameLbl").textContent=profile.name||"אני";
   $("#oppNameLbl").textContent=opponent||"יריב";
   $("#meSymLbl").textContent=mySym;
-  $("#oppSymLbl").textContent=mySym==="X"?"O":"X";
+  $("#oppSymLbl").textContent=oppSym();
+  renderRoundInfo();
   const prev=$("#photoPreview");
   prev.src=profile.photo||"data:image/svg+xml,"+encodeURIComponent(
     "<svg xmlns='http://www.w3.org/2000/svg' width='76' height='76'><rect width='76' height='76' fill='#ffffff2a'/><text x='38' y='52' font-size='40' text-anchor='middle'>🧑</text></svg>");
@@ -407,6 +426,36 @@ function renderProfile(){
   tb.textContent="התמונה כסמל שלי בלוח: "+(profile.usePhoto&&profile.photo?"פעיל":"כבוי");
   tb.classList.toggle("on",!!(profile.usePhoto&&profile.photo));
   $("#photoRemoveBtn").disabled=!profile.photo;
+}
+
+function renderRoundInfo(){
+  const el=$("#roundInfo");if(!el)return;
+  const me=profile.name||"אני", opp=opponent||"יריב";
+  const starter=mySym==="X"?`${me} מתחיל/ה`:`${opp} מתחיל/ה`;
+  el.textContent=`סיבוב ${roundIndex+1} · ${me}: ${mySym} · ${opp}: ${oppSym()} · ${starter} (X תמיד ראשון)`;
+}
+function canHint(){
+  return !over&&hintsLeft>0&&board.some(v=>!v)
+    &&(mode==="local"||turn===mySym)
+    &&(mode!=="online"||onlineReady);
+}
+function canUndo(){
+  if(over||!history.length||pendingUndo!==null)return false;
+  if(mode==="local")return true;
+  const last=history[history.length-1];
+  return board[last]===mySym&&turn!==mySym&&(mode!=="online"||onlineReady);
+}
+function updateControls(){
+  const nb=$("#newBtn"),hb=$("#hintBtn"),ub=$("#undoBtn");
+  if(!nb)return;
+  nb.classList.toggle("bigNew",over);
+  nb.textContent=over?"▶️ סיבוב חדש":"סיבוב חדש";
+  hb.classList.toggle("hidden",over);
+  ub.classList.toggle("hidden",over);
+  hb.disabled=!canHint();
+  ub.disabled=!canUndo();
+  hb.textContent=`רמז 💡 (${hintsLeft})`;
+  renderRoundInfo();
 }
 function resizePhoto(file,maxSize,quality){
   return new Promise((resolve,reject)=>{
@@ -582,20 +631,29 @@ function checkDaily(kind){
         ||(challenge.id==="big"&&kind==="win"&&size===6&&run===5);
   if(ok){localStorage.setItem("xo-daily-done",key);renderDaily();
     say("האתגר היומי הושלם! 🎯🏆");jingle([784,988,1175,1568]);}}
-function reset(send=true){
-  clampRun();rebuildLines();board=Array(size*size).fill("");turn="X";over=false;history=[];hintsLeft=3;renderScore();
+function reset(send=true,advance=false){
+  clampRun();rebuildLines();board=Array(size*size).fill("");turn="X";over=false;history=[];hintsLeft=3;pendingUndo=null;
+  clearTimeout(cpuTimer);renderScore();
   opponent = mode==="cpu" ? (diff==="high"?"מחשב גבוה":"מחשב בינוני")
            : mode==="online" ? oppName : "שחקן שני במכשיר";
-  renderProfile();draw();status();
-  if(send&&mode==="online"&&conn&&conn.open)conn.send({t:"reset",size,run});
-  if(mode==="cpu"&&mySym==="O")setTimeout(cpuMove,450);startTimer();
+  renderProfile();draw();status();updateControls();
+  if(send&&mode==="online"&&conn&&conn.open)
+    conn.send({t:"reset",size,run,round:roundIndex,advance});
+  if(mode==="cpu"&&mySym==="O")cpuTimer=setTimeout(cpuMove,450);startTimer();
+}
+function newRound(){
+  roundIndex++;mySym=oppSym();syncButtons();reset(true,true);
+  say(mySym==="X"?"סיבוב חדש — אתה X ומתחיל! ♟️":"סיבוב חדש — היריב X ומתחיל ♟️");
 }
 function status(msg){
   if(msg){$("#status").textContent=msg;return;}
   if(over)return;
   if(mode==="online"&&!onlineReady){$("#status").textContent="ממתין לחבר… פתח הגדרות ⚙️";return;}
   const mine = mode==="local" || turn===mySym;
-  $("#status").textContent = mine?`תורך (${turn})`:`תור היריב (${turn})`;
+  $("#status").textContent = mode==="local"
+    ? `תור ${turn===mySym?(profile.name||"שחקן 1"):"שחקן שני"} (${turn})`
+    : mine?`תורך (${turn})`:`תור היריב (${turn})`;
+  updateControls();
 }
 function threatCells(){
   if(over||mode==="local")return[];
@@ -617,6 +675,7 @@ function draw(winLine=[]){
       d.innerHTML=`<img class="token" src="${oppPhoto}" alt="${v}">`;
     else d.textContent=v;
     d.onclick=()=>play(i);el.appendChild(d);});
+  updateControls();
 }
 function finish(res){
   over=true;
@@ -631,7 +690,7 @@ function finish(res){
     say(streak>1?`רצף ניצחונות ${streak}! 🔥`:"ניצחון! כל הכבוד 🏆");
     jingle([660,880,1100,1320]);confetti();vegasWin(champ.me>=3);}
   else{rec.l++;streak=0;champ.opp++;status("היריב ניצח");say("לא נורא, סיבוב חדש!");beep(220,.35);}
-  saveRecords();draw(res?res.line:[]);renderScore();stopTimer();
+  saveRecords();draw(res?res.line:[]);renderScore();stopTimer();updateControls();
   if(champ.me>=3||champ.opp>=3){
     $("#trophyText").textContent=champ.me>=3?"אלוף האליפות! 🏆":"היריב לקח את האליפות";
     $("#trophy").classList.remove("hidden");confetti();jingle([660,880,1100,1320,1760]);
@@ -712,15 +771,17 @@ function place(i,sym){
   const res=winner(board);
   if(res)return finish(res);
   if(board.every(Boolean))return finish(null);
-  turn=sym==="X"?"O":"X";draw();status();startTimer();
+  turn=sym==="X"?"O":"X";draw();status();updateControls();startTimer();
 }
 function play(i,remote=false){
+  if(remote)pendingUndo=null;
   if(over||board[i])return;
   if(mode==="cpu"&&turn!==mySym)return;
   if(mode==="online"&&!remote&&(turn!==mySym||!onlineReady))return;
   place(i,turn);
   if(mode==="online"&&!remote&&conn&&conn.open)conn.send({t:"move",i});
-  if(mode==="cpu"&&!over)setTimeout(cpuMove,420);
+  if(mode==="cpu"&&!over){clearTimeout(cpuTimer);cpuTimer=setTimeout(cpuMove,420);}
+  updateControls();
 }
 function scoreMove(b,i,sym){
   const opp=sym==="X"?"O":"X";let s=0;
@@ -745,7 +806,7 @@ function minimax(b,isMax,sym,depth){
   return best;
 }
 function cpuMove(){
-  if(over)return;const sym=mySym==="X"?"O":"X";
+  if(over||mode!=="cpu"||turn===mySym)return;const sym=oppSym();
   const empty=board.map((v,i)=>v?"":i).filter(v=>v!=="");
   let pick;
   if(size===3&&diff==="high"){
@@ -771,22 +832,47 @@ $("#myName").addEventListener("input",e=>{
 function setupConn(c){
   conn=c;
   conn.on("open",()=>{onlineReady=true;
-    conn.send({t:"hello",name:myName(),photo:profile.thumb||"",size,run});
+    conn.send({t:"hello",name:myName(),photo:profile.thumb||"",size,run,round:roundIndex});
     $("#chatPanel").classList.remove("hidden");openSettings(false);status();});
   conn.on("data",d=>{
     if(d.t==="hello"){oppName=d.name||"חבר";
       oppPhoto=(typeof d.photo==="string"&&d.photo.startsWith("data:image/")&&d.photo.length<60000)?d.photo:"";
-      if(!isHost){size=d.size;run=d.run;syncButtons();}
-      opponent=oppName;reset(false);status(`משחק מול ${oppName}`);say(`שלום ${oppName}! 👋`);}
+      if(!isHost){size=d.size;run=d.run;roundIndex=0;mySym="O";syncButtons();}
+      opponent=oppName;reset(false);
+      status(isHost?`משחק מול ${oppName} — אתה X ומתחיל`:`משחק מול ${oppName} — ${oppName} X ומתחיל`);
+      say(`שלום ${oppName}! 👋`);}
     if(d.t==="move")play(d.i,true);
-    if(d.t==="reset"){size=d.size;run=d.run;syncButtons();reset(false);}
+    if(d.t==="reset"){
+      if(d.advance&&d.round===roundIndex)return; /* both clicked new round */
+      size=d.size;run=d.run;
+      if(d.advance&&typeof d.round==="number"&&d.round>roundIndex){
+        roundIndex=d.round;
+        mySym=isHost?(roundIndex%2===0?"X":"O"):(roundIndex%2===0?"O":"X");
+      }
+      syncButtons();reset(false);
+      say(mySym==="X"?"סיבוב חדש — אתה X ומתחיל! ♟️":"סיבוב חדש — היריב X ומתחיל ♟️");
+    }
+    if(d.t==="undoReq"){
+      const ok=!over&&history.length&&history[history.length-1]===d.i
+        &&board[d.i]===oppSym()&&turn===mySym;
+      if(ok){history.pop();board[d.i]="";turn=oppSym();draw();status();startTimer();}
+      conn.send({t:"undoAck",i:d.i,ok});
+    }
+    if(d.t==="undoAck"){
+      if(pendingUndo===d.i){pendingUndo=null;
+        if(d.ok&&history.length&&history[history.length-1]===d.i){
+          history.pop();board[d.i]="";turn=mySym;draw();status();startTimer();
+          say("המהלך בוטל ↩️");
+        }else say("מאוחר מדי לבטל — היריב כבר הגיב");
+        updateControls();}
+    }
     if(d.t==="chat"){addChat(oppName,d.text);say("הודעה מהיריב 💬");}
   });
   conn.on("close",()=>{onlineReady=false;status("החבר התנתק");});
 }
 $("#hostBtn").onclick=()=>{
   const code=Math.random().toString(36).slice(2,6).toUpperCase();
-  isHost=true;mySym="X";syncButtons();
+  isHost=true;mySym="X";roundIndex=0;syncButtons();reset(false);
   peer=new Peer("zohar-xo-"+code);
   peer.on("open",()=>{currentCode=code;$("#shareBtn").classList.remove("hidden");
     $("#roomInfo").textContent=`קוד החדר שלך: ${code} — שלח אותו לחבר`;});
@@ -795,7 +881,7 @@ $("#hostBtn").onclick=()=>{
 };
 $("#joinBtn").onclick=()=>{
   const code=$("#joinCode").value.trim().toUpperCase();if(!code)return;
-  isHost=false;mySym="O";syncButtons();
+  isHost=false;mySym="O";roundIndex=0;syncButtons();reset(false);
   peer=new Peer();
   peer.on("open",()=>setupConn(peer.connect("zohar-xo-"+code,{reliable:true})));
   peer.on("error",()=>{$("#roomInfo").textContent="לא נמצא חדר עם הקוד הזה";});
@@ -840,7 +926,7 @@ function syncButtons(){
   $$("#modes [data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===mode));
 }
 $$("#modes [data-mode]").forEach(b=>b.onclick=()=>{
-  mode=b.dataset.mode;if(mode!=="online")oppPhoto="";syncButtons();
+  mode=b.dataset.mode;roundIndex=0;if(mode!=="online")oppPhoto="";syncButtons();
   $("#onlinePanel").classList.toggle("hidden",mode!=="online");
   $("#diffBlock").classList.toggle("hidden",mode!=="cpu");
   if(mode!=="online")$("#chatPanel").classList.add("hidden");
@@ -850,13 +936,23 @@ $$("#modes [data-mode]").forEach(b=>b.onclick=()=>{
 $$("[data-size]").forEach(b=>b.onclick=()=>{size=+b.dataset.size;clampRun();syncButtons();reset();});
 $$("[data-run]").forEach(b=>b.onclick=()=>{run=+b.dataset.run;syncButtons();reset();});
 $$("[data-diff]").forEach(b=>b.onclick=()=>{diff=b.dataset.diff;syncButtons();reset(false);});
-$$("[data-sym]").forEach(b=>b.onclick=()=>{if(mode==="online")return;mySym=b.dataset.sym;syncButtons();reset(false);});
-$("#newBtn").onclick=()=>reset();
-$("#undoBtn").onclick=()=>{if(mode==="online")return;
-  const n=mode==="cpu"?2:1;for(let k=0;k<n&&history.length;k++)board[history.pop()]="";
-  over=false;turn=history.length%2?"O":"X";draw();status();};
-$("#hintBtn").onclick=()=>{if(over)return;
-  if(hintsLeft<=0){say("נגמרו הרמזים לסיבוב הזה 💡");return;}hintsLeft--;
+$$("[data-sym]").forEach(b=>b.onclick=()=>{if(mode==="online")return;mySym=b.dataset.sym;roundIndex=0;syncButtons();reset(false);});
+$("#newBtn").onclick=()=>newRound();
+$("#undoBtn").onclick=()=>{
+  if(!canUndo())return;
+  const i=history[history.length-1];
+  if(mode==="online"){
+    pendingUndo=i;updateControls();
+    conn.send({t:"undoReq",i});
+    setTimeout(()=>{if(pendingUndo===i){pendingUndo=null;updateControls();}},3000);
+    return;
+  }
+  clearTimeout(cpuTimer);stopTimer();
+  history.pop();const sym=board[i];board[i]="";over=false;turn=sym;
+  draw();status();updateControls();startTimer();say("המהלך בוטל ↩️");
+};
+$("#hintBtn").onclick=()=>{if(!canHint())return;
+  hintsLeft--;updateControls();
   const empty=board.map((v,i)=>v?"":i).filter(v=>v!=="");
   const best=empty.sort((a,b)=>scoreMove(board,b,turn)-scoreMove(board,a,turn))[0];
   const cell=$("#board").children[best];cell.style.outline="5px solid #ffb703";
