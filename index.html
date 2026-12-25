@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>XO-Zohar גרסה 25-12-2026 - 12</title>
-<!-- VERSION: XO-Zohar גרסה 25-12-2026 - 12 | בכל עדכון: עדכן תאריך שינוי אחרון (DD-MM-YYYY), הגדל nn באחד, ועדכן CACHE ב-sw.js לאותו מספר. -->
+<title>XO-Zohar גרסה 25-12-2026 - 14</title>
+<!-- VERSION: XO-Zohar גרסה 25-12-2026 - 14 | בכל עדכון: עדכן תאריך שינוי אחרון (DD-MM-YYYY), הגדל nn באחד, ועדכן CACHE ב-sw.js לאותו מספר. -->
 <meta name="theme-color" content="#0b1026">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -29,8 +29,8 @@ body[data-world="desert"] #scene{background:linear-gradient(180deg,#ffd9a0,#f4a2
 body[data-world="snow"] .particle,body[data-world="space"] .particle{animation-name:fall}
 @keyframes fall{from{transform:translateY(-6dvh) translateX(0)}to{transform:translateY(108dvh) translateX(-4vw)}}
 /* floating creatures / props: touch + drag */
-#props{position:fixed;inset:0;z-index:3;pointer-events:none}
-.prop{position:absolute;z-index:3;pointer-events:auto;font-size:clamp(34px,9vw,54px);cursor:grab;user-select:none;touch-action:none;
+#props{position:fixed;inset:0;z-index:8;pointer-events:none}
+.prop{position:absolute;z-index:8;pointer-events:auto;font-size:clamp(34px,9vw,54px);cursor:grab;user-select:none;touch-action:none;
  filter:drop-shadow(0 8px 10px #0009);animation:bob 3.4s ease-in-out infinite;will-change:transform,left,top}
 .prop:active{cursor:grabbing}
 .prop.spin{animation:propSpin .7s ease}
@@ -69,7 +69,7 @@ body[data-particle="sway"] .particle{animation-name:sway}
 .cube i:nth-child(6){transform:rotateX(-90deg) translateZ(27px)}
 @keyframes cubeSpin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
 /* reactive character */
-#character{position:fixed;z-index:4;bottom:10px;inset-inline-start:10px;text-align:center;cursor:pointer;user-select:none}
+#character{position:fixed;z-index:8;bottom:10px;inset-inline-start:10px;text-align:center;cursor:pointer;user-select:none}
 #charFace{font-size:56px;filter:drop-shadow(0 8px 10px #000a);animation:bob 2.8s ease-in-out infinite;display:block}
 #charBubble{background:#fffffff2;color:#16213d;border-radius:14px;padding:6px 10px;font-size:13px;font-weight:700;
  max-width:170px;box-shadow:0 6px 16px #0007;position:relative}
@@ -82,7 +82,7 @@ body[data-particle="sway"] .particle{animation-name:sway}
 #aquarium{display:flex;flex-direction:column;flex:1;min-height:0;width:100%}
 .zohar{color:#ff8c1a;font-weight:900}
 .verSmall{font-size:11px;font-weight:600;opacity:.92}
-.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;position:relative;z-index:6;height:46px;flex:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:6px;position:relative;z-index:6;height:46px;flex:none}
 .topbar h1{font-size:13px;margin:0;text-shadow:0 2px 10px #000a;white-space:nowrap;justify-self:start;overflow:hidden}
 .topbar .topActions{display:flex;gap:6px;justify-self:end}
 button{border:0;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;background:#00000055;color:#fff;cursor:pointer;
@@ -90,10 +90,10 @@ button{border:0;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:
 button.on{background:#ffb703;color:#231900;box-shadow:0 4px 12px #0007}
 button:disabled{opacity:.35}
 button:active{transform:scale(.95)}
-#settingsBtn{background:#ffb703;color:#231900;font-size:16px;padding:10px 18px;position:relative;z-index:7;pointer-events:auto;justify-self:center}
+#settingsBtn{background:#ffb703;color:#231900;font-size:18px;padding:8px 12px;position:relative;z-index:7;pointer-events:auto}
 #worldName{text-align:center;font-size:13px;font-weight:700;opacity:.95;text-shadow:0 1px 6px #000;margin-top:2px;height:20px;line-height:20px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #boardZone{flex:1;min-height:0;width:100%;display:grid;place-items:center}
-#board{display:grid;grid-auto-rows:1fr;gap:7px;width:min(96vw,560px,calc(100svh - 286px));aspect-ratio:1;perspective:900px;flex:none;container-type:inline-size}
+#board{display:grid;grid-auto-rows:1fr;gap:7px;width:min(96vw,560px,calc(100svh - 304px));aspect-ratio:1;perspective:900px;flex:none;container-type:inline-size}
 .cell{min-width:0;min-height:0;border-radius:16px;background:linear-gradient(150deg,#ffffff30,#ffffff12);font-size:11cqw;
  font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;
  box-shadow:inset 0 0 0 2px #ffffff40,0 10px 18px #0006,inset 0 -8px 14px #0003;transform:rotateX(4deg);transition:transform .12s}
@@ -142,7 +142,11 @@ body[data-cell-style="sunken"] .cell.threat,body[data-cell-style="empty-sunken"]
 body.settings-open{overflow:hidden}
 body.settings-open .prop,body.settings-open #character{pointer-events:none!important}
 #settings h2{margin:2px 0 4px;font-size:22px}
-#settings h3{margin:18px 0 6px;font-size:15px;color:#ffd166}
+#settings h3{margin:24px -6px 10px;padding:9px 12px;font-size:15px;color:#ffd166;background:linear-gradient(90deg,#ffb70333,#ffffff10);border:1px solid #ffb70355;border-inline-start:5px solid #ffb703;border-radius:12px;box-shadow:0 4px 12px #0005}
+#settings h3:first-of-type{margin-top:14px}
+.setTabs{display:flex;gap:6px;margin:14px 0 4px;position:sticky;top:44px;z-index:2;background:#141c3f;padding:6px 0}
+.setTabs button{flex:1;padding:12px 8px;font-size:16px}
+.setSection{border-bottom:2px solid #ffffff22;padding-bottom:16px;margin-bottom:4px}
 #closeSettings{position:sticky;float:left;top:0;z-index:2;background:#ff4757;color:#fff;font-size:16px;padding:8px 14px}
 .setRow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .setRow button{flex:1;padding:11px 8px;font-size:15px;white-space:nowrap}
@@ -165,13 +169,15 @@ td,th{padding:5px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
 #tank::before{content:"🪸 🏰 🪸";position:absolute;bottom:2px;inset-inline:0;text-align:center;font-size:44px;opacity:.85;pointer-events:none}
 #tank::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff14 0 26px,transparent 26px 70px);pointer-events:none}
 .fish{position:absolute;z-index:2;font-size:46px;cursor:grab;user-select:none;touch-action:none;filter:drop-shadow(0 5px 7px #0007)}
+.fish.dance{animation:fishDance 1.6s ease-in-out;z-index:5}
+@keyframes fishDance{0%{transform:translateY(0) rotate(0) scale(1)}20%{transform:translateY(-24px) rotate(-16deg) scale(1.2)}40%{transform:translateY(0) rotate(14deg) scale(1.1)}60%{transform:translateY(-30px) rotate(180deg) scale(1.25)}80%{transform:translateY(0) rotate(350deg) scale(1.15)}100%{transform:translateY(0) rotate(360deg) scale(1)}}
 .fish .nm{display:block;font-size:11px;font-weight:800;text-align:center;color:#fff;text-shadow:0 1px 4px #000}
 .bubble{position:absolute;border-radius:50%;background:#ffffff55;animation:bubUp 4s linear infinite;pointer-events:none}
 @keyframes bubUp{from{transform:translateY(0)}to{transform:translateY(-72dvh)}}
 .food{position:absolute;z-index:1;font-size:18px;pointer-events:none;transition:all 1.6s ease}
 #aqBar{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 /* ---------- player profile / avatars ---------- */
-#playerBar{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px auto;height:54px;flex:none;width:min(96vw,560px)}
+#playerBar{display:flex;align-items:center;justify-content:center;gap:14px;margin:20px auto 2px;height:54px;flex:none;width:min(96vw,560px)}
 .pSide{display:flex;align-items:center;gap:8px;background:#00000055;border-radius:999px;padding:4px 14px 4px 6px;box-shadow:inset 0 0 0 1.5px #ffffff33;max-width:46%}
 .pSide .pName{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 5px #000}
 .pSide .pSym{font-weight:900}
@@ -256,9 +262,9 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
 
 <div class="wrap">
  <div class="topbar">
-  <h1 dir="auto">XO-<span class="zohar">Zohar</span> <span class="verSmall">גרסה 25-12-2026 - 12</span></h1>
-  <button id="settingsBtn">⚙️ הגדרות</button>
+  <h1 dir="auto">XO-<span class="zohar">Zohar</span> <span class="verSmall">גרסה 25-12-2026 - 14</span></h1>
   <div class="topActions">
+   <button id="settingsBtn" title="הגדרות" aria-label="הגדרות">⚙️</button>
    <button id="worldBtn" title="עולם חדש">🎲</button>
    <button id="aqBtn" title="אקווריום">🐠</button>
   </div>
@@ -314,21 +320,11 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
  <button id="closeSettings">סגור ✕</button>
  <h2>⚙️ הגדרות</h2>
  <div class="hint">כל ההגדרות כאן. סגור את החלון והמסך פנוי למשחק.</div>
-
- <h3>🧑 הפרופיל שלי</h3>
- <div class="profileRow">
-  <img id="photoPreview" alt="תמונת השחקן שלי">
-  <div class="col">
-   <input type="text" id="profileName" placeholder="השם שלי" maxlength="20">
-   <label class="fileBtn" for="photoInput">📷 הוסף / החלף תמונה</label>
-   <input type="file" id="photoInput" accept="image/*" class="hidden">
-  </div>
+ <div class="setTabs" role="tablist">
+  <button id="tabSettingsBtn" class="on" role="tab" aria-selected="true">⚙️ הגדרות</button>
+  <button id="tabHelpBtn" role="tab" aria-selected="false">📖 הסברים והנחיות</button>
  </div>
- <div class="setRow" style="margin-top:8px">
-  <button id="photoTokenBtn">התמונה כסמל שלי בלוח: כבוי</button>
-  <button id="photoRemoveBtn">הסר תמונה</button>
- </div>
- <div class="hint">התמונה נשמרת במכשיר הזה בלבד ומופיעה ליד שמך. במשחק אונליין החבר יראה את שמך ותמונה קטנה שלך.</div>
+ <div id="settingsTab">
 
  <h3>מצב משחק</h3>
  <div class="setRow" id="modes">
@@ -360,10 +356,6 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
   <div class="setRow">
    <button data-diff="medium" class="on">בינוני</button><button data-diff="high">גבוה</button>
   </div>
-  <h3>אני משחק</h3>
-  <div class="setRow">
-   <button data-sym="X" class="on">X</button><button data-sym="O">O</button>
-  </div>
  </div>
 
  <div id="onlinePanel" class="hidden">
@@ -385,10 +377,21 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
  <div class="setRow" id="worldRow" style="margin-top:6px"></div>
  <div class="hint">🎲 מחליף עולם בתוך העונה הנוכחית. אפשר גם לבחור עונה אחרת ולטייל בה.</div>
 
- <h3>🎶 מוזיקה והופעות</h3>
- <div class="hint">גע ביצור צף — הוא יופיע בהופעת בידור קצרה עם קטע מוזיקה בסגנון שמתאים לעולם, אחר בכל פעם. לחץ סגנון כדי לשמוע דוגמה ולבחור אותו למוזיקת הרקע.</div>
- <div class="setRow" id="musicRow" style="margin-top:6px"></div>
- <div class="setRow" style="margin-top:6px"><button id="bgmBtn">🎧 מוזיקת רקע: כבויה</button></div>
+ <h3>🎶 מוזיקת רקע מהמכשיר שלי</h3>
+ <div class="hint">בחר תיקיית מוזיקה או קבצי שירים מהמכשיר. הבחירה נשמרת במכשיר הזה — בכניסה הבאה לא צריך לבחור שוב. השירים מתנגנים מעגלית בלי הפסקה עד שתעצור: שיר ראשון נבחר אקראית, אחריו ערבוב בלי חזרות, ובסוף הרשימה ערבוב מחדש. הקבצים לא מועלים לשום מקום.</div>
+ <div class="setRow" style="margin-top:6px">
+  <label class="fileBtn" for="musicFolderInput" style="flex:1">📁 בחר תיקיית מוזיקה</label>
+  <input type="file" id="musicFolderInput" accept="audio/*" webkitdirectory multiple class="hidden">
+  <label class="fileBtn" for="musicFilesInput" style="flex:1">🎵 בחר שירים</label>
+  <input type="file" id="musicFilesInput" accept="audio/*" multiple class="hidden">
+ </div>
+ <div class="setRow" style="margin-top:6px">
+  <button id="bgmBtn">🎧 מוזיקת רקע: כבויה</button>
+  <button id="nextSongBtn">⏭️ שיר הבא</button>
+  <button id="stopSongBtn">⏹️ עצור</button>
+ </div>
+ <div class="hint" id="nowPlaying"></div>
+ <div class="hint">גע ביצור צף — הוא יופיע בהופעת בידור קצרה עם קטע מוזיקה בסגנון שמתאים לעולם, אחר בכל פעם.</div>
 
  <h3>צליל והתקנה</h3>
  <div class="setRow">
@@ -396,30 +399,6 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
   <button id="installBtn" class="hidden">📲 התקנת המשחק</button>
  </div>
  <div class="hint" id="installHint">באנדרואיד: תפריט Chrome ⋮ ← התקנת אפליקציה. באייפון: Safari ← שיתוף ← הוספה למסך הבית.</div>
-
- <h3>♟️ מי מתחיל ומי X / מי O?</h3>
- <div class="help">
-  <b>X תמיד עושה את המהלך הראשון</b> בכל סיבוב — לכן חשוב מי X.
-  <br><b>אונליין:</b> בסיבוב הראשון <b>המארח (פותח החדר) הוא X ומתחיל</b>, והחבר שהצטרף הוא O.
-  בכל סיבוב חדש הסמלים <b>מתחלפים</b>: מי שהיה O הופך ל־X ומתחיל, ולהפך — ככה המתחיל מתחלף בתורו ושניכם מתחילים לסירוגין.
-  <br><b>מול המחשב ובשניים במכשיר:</b> אותו כלל — הסמלים מתחלפים בכל סיבוב חדש. בחירת X/O בהגדרות קובעת רק את הסיבוב הראשון.
-  <br>מעל הלוח כתוב מספר הסיבוב ומי מתחיל/ה, וסימן ▼ זוהר מתחת לשם מראה של מי התור עכשיו.
- </div>
-
- <h3>👥 איך מזמינים חבר למשחק?</h3>
- <div class="help"><ol>
-  <li>בחר למעלה <b>אונליין עם חבר</b> וכתוב את שמך.</li>
-  <li>לחץ <b>פתח חדר</b> — תקבל קוד בן 4 תווים.</li>
-  <li>לחץ <b>📤 שתף הזמנה לחבר</b> ושלח ב־WhatsApp, או שלח לו את הקוד והקישור למשחק.</li>
-  <li>החבר פותח את הקישור, נכנס להגדרות ⚙️, בוחר <b>אונליין עם חבר</b>, מקליד את הקוד ולוחץ <b>הצטרף</b>.</li>
-  <li>שניכם חייבים להיות באותו קישור, והמארח נשאר במשחק עד הסוף.</li>
- </ol></div>
-
- <h3>💬 איך מדברים תוך כדי משחק?</h3>
- <div class="help">
-  כשמחוברים אונליין מופיע צ'אט מתחת ללוח: כתוב הודעה ולחץ <b>שלח</b>, או לחץ משפט מהיר כמו "מהלך יפה! 👏".
-  אם מופיע כפתור 🎤 אפשר להכתיב בקול בעברית. הצ'אט פרטי לשני המתחרים בלבד.
- </div>
 
  <h3>🏆 אליפות ואתגר יומי</h3>
  <div class="help" id="dailyBox"></div>
@@ -444,10 +423,52 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
  <tbody id="records"></tbody></table>
  <div class="hint">התוצאות נשמרות במכשיר גם אחרי סגירה ועדכון גרסה — הן מתאפסות רק אם תלחץ על הכפתור.</div>
  <div class="setRow" style="margin-top:6px"><button id="resetRecords">🗑️ איפוס התוצאות מול כל היריבים</button></div>
+ <h3>🧑 הפרופיל שלי</h3>
+ <div class="profileRow">
+  <img id="photoPreview" alt="תמונת השחקן שלי">
+  <div class="col">
+   <input type="text" id="profileName" placeholder="השם שלי" maxlength="20">
+   <label class="fileBtn" for="photoInput">📷 הוסף / החלף תמונה</label>
+   <input type="file" id="photoInput" accept="image/*" class="hidden">
+  </div>
+ </div>
+ <div class="setRow" style="margin-top:8px">
+  <button id="photoTokenBtn">התמונה כסמל שלי בלוח: כבוי</button>
+  <button id="photoRemoveBtn">הסר תמונה</button>
+ </div>
+ <div class="hint">התמונה נשמרת במכשיר הזה בלבד ומופיעה ליד שמך. במשחק אונליין החבר יראה את שמך ותמונה קטנה שלך.</div>
+
+ </div>
+ <div id="helpTab" class="hidden">
+ <h3>♟️ מי מתחיל ומי X / מי O?</h3>
+ <div class="help">
+  <b>X תמיד עושה את המהלך הראשון</b> בכל סיבוב — לכן חשוב מי X.
+  <br><b>אונליין:</b> בסיבוב הראשון <b>המארח (פותח החדר) הוא X ומתחיל</b>, והחבר שהצטרף הוא O.
+  בכל סיבוב חדש הסמלים <b>מתחלפים</b>: מי שהיה O הופך ל־X ומתחיל, ולהפך — ככה המתחיל מתחלף בתורו ושניכם מתחילים לסירוגין.
+  <br><b>מול המחשב ובשניים במכשיר:</b> אותו כלל — הסמלים מתחלפים בכל סיבוב חדש. בסיבוב הראשון אתה X ומתחיל.
+  <br>מעל הלוח כתוב מספר הסיבוב ומי מתחיל/ה, וסימן ▼ זוהר מתחת לשם מראה של מי התור עכשיו.
+ </div>
+
+ <h3>👥 איך מזמינים חבר למשחק?</h3>
+ <div class="help"><ol>
+  <li>בחר למעלה <b>אונליין עם חבר</b> וכתוב את שמך.</li>
+  <li>לחץ <b>פתח חדר</b> — תקבל קוד בן 4 תווים.</li>
+  <li>לחץ <b>📤 שתף הזמנה לחבר</b> ושלח ב־WhatsApp, או שלח לו את הקוד והקישור למשחק.</li>
+  <li>החבר פותח את הקישור, נכנס להגדרות ⚙️, בוחר <b>אונליין עם חבר</b>, מקליד את הקוד ולוחץ <b>הצטרף</b>.</li>
+  <li>שניכם חייבים להיות באותו קישור, והמארח נשאר במשחק עד הסוף.</li>
+ </ol></div>
+
+ <h3>💬 איך מדברים תוך כדי משחק?</h3>
+ <div class="help">
+  כשמחוברים אונליין מופיע צ'אט מתחת ללוח: כתוב הודעה ולחץ <b>שלח</b>, או לחץ משפט מהיר כמו "מהלך יפה! 👏".
+  אם מופיע כפתור 🎤 אפשר להכתיב בקול בעברית. הצ'אט פרטי לשני המתחרים בלבד.
+ </div>
+
+ </div>
 </aside>
 
 <script>
-const VERSION="XO-Zohar גרסה 25-12-2026 - 12"; // VERSION: update date + increment nn on every change; keep sw.js CACHE in sync.
+const VERSION="XO-Zohar גרסה 25-12-2026 - 14"; // VERSION: update date + increment nn on every change; keep sw.js CACHE in sync.
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let mode="cpu", size=5, run=4, diff="medium", mySym="X", sound=true;
@@ -669,24 +690,104 @@ function performCreature(el,emoji){
     s.style.top=(r.top-8)+"px";document.body.appendChild(s);
     setTimeout(()=>s.remove(),1750);},i*260));
   setTimeout(()=>el.classList.remove("perform"),1750);}
-/* background music */
-let bgm={on:false,style:"pop"};
-try{bgm={...bgm,...JSON.parse(localStorage.getItem("xo-bgm")||"{}")};}catch(e){}
-let bgmTimer=null;
-function saveBgm(){localStorage.setItem("xo-bgm",JSON.stringify(bgm));}
-function bgmLoop(){if(!bgm.on)return;const d=playSnippet(bgm.style,.45);
-  bgmTimer=setTimeout(bgmLoop,Math.max(1600,(d||2.4)*1000+350));}
+/* background music: user's local folder/files, persisted in IndexedDB, looped shuffled */
+let localMusic={names:[],on:false,folder:""};
+try{localMusic={...localMusic,...JSON.parse(localStorage.getItem("xo-local-music")||"{}")};}catch(e){}
+let playlist=[], playOrder=[], playIdx=-1, musicLoaded=false;
+const bgAudio=new Audio();bgAudio.preload="auto";
+function saveLocalMusic(){try{localStorage.setItem("xo-local-music",
+  JSON.stringify({names:localMusic.names.slice(0,500),on:localMusic.on,folder:localMusic.folder||""}));}catch(e){}}
+function shuffledIdx(n,avoidFirst=-1){const a=[...Array(n).keys()];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  if(n>1&&a[0]===avoidFirst)[a[0],a[1]]=[a[1],a[0]];
+  return a;}
+/* IndexedDB: store the actual audio files so the folder choice survives reopening */
+function musicDB(){return new Promise((resolve,reject)=>{
+  const req=indexedDB.open("xo-zohar-music",1);
+  req.onupgradeneeded=()=>{req.result.createObjectStore("tracks",{keyPath:"id",autoIncrement:true});};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function idbReplaceTracks(files){
+  const db=await musicDB();
+  await new Promise((resolve,reject)=>{
+    const tx=db.transaction("tracks","readwrite"),store=tx.objectStore("tracks");
+    store.clear();
+    for(const f of files)store.add({name:f.name,type:f.type,blob:f});
+    tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});
+  db.close();}
+async function idbLoadTracks(){
+  const db=await musicDB();
+  const rows=await new Promise((resolve,reject)=>{
+    const req=db.transaction("tracks","readonly").objectStore("tracks").getAll();
+    req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);});
+  db.close();return rows;}
+function setPlaylist(tracks){
+  playlist.forEach(t=>URL.revokeObjectURL(t.url));
+  playlist=tracks.map(t=>({name:String(t.name||"שיר").replace(/\.[^.]+$/,""),
+    url:URL.createObjectURL(t.blob)}));
+  playOrder=shuffledIdx(playlist.length);playIdx=-1; /* first song random */
+  localMusic.names=playlist.map(t=>t.name);saveLocalMusic();renderMusic();}
 function renderMusic(){
-  const row=$("#musicRow");if(!row)return;row.innerHTML="";
-  Object.entries(MUSIC).forEach(([id,st])=>{const b=document.createElement("button");
-    b.textContent=st.icon+" "+st.name;b.classList.toggle("on",bgm.style===id);
-    b.onclick=()=>{bgm.style=id;saveBgm();renderMusic();playSnippet(id);
-      say("🎶 "+st.name);};
-    row.appendChild(b);});
-  $("#bgmBtn").textContent=bgm.on?"🎧 מוזיקת רקע: דולקת ("+MUSIC[bgm.style].name+")":"🎧 מוזיקת רקע: כבויה";
-  $("#bgmBtn").classList.toggle("on",bgm.on);}
-function setBgm(on){bgm.on=on;saveBgm();clearTimeout(bgmTimer);renderMusic();
-  if(on)bgmLoop();}
+  const btn=$("#bgmBtn");if(!btn)return;
+  const has=playlist.length>0;
+  btn.textContent=localMusic.on&&has?"🎧 מוזיקת רקע: דולקת (השהה)":"🎧 מוזיקת רקע: כבויה";
+  btn.classList.toggle("on",!!(localMusic.on&&has));
+  $("#nextSongBtn").disabled=!has;
+  const stop=$("#stopSongBtn");if(stop)stop.disabled=!has;
+  const np=$("#nowPlaying");
+  if(has){const cur=playIdx>=0?playlist[playOrder[playIdx]]:null;
+    np.textContent="🎶 "+playlist.length+" שירים שמורים במכשיר"+
+      (localMusic.folder?" · תיקייה: "+localMusic.folder:"")+
+      (cur?" · עכשיו: "+cur.name:"")+" · מתנגן מעגלית עד לעצירה";}
+  else if(!musicLoaded&&localMusic.names.length)
+    np.textContent="טוען את המוזיקה השמורה…";
+  else np.textContent="עוד לא נבחרה מוזיקה.";}
+function playNextSong(){
+  if(!playlist.length)return;
+  if(playIdx+1>=playOrder.length){
+    const last=playIdx>=0?playOrder[playIdx]:-1;
+    playOrder=shuffledIdx(playlist.length,last);playIdx=-1;} /* reshuffle, no immediate repeat */
+  playIdx++;
+  const track=playlist[playOrder[playIdx]];
+  bgAudio.src=track.url;bgAudio.play().catch(()=>{});
+  renderMusic();}
+bgAudio.addEventListener("ended",()=>{if(localMusic.on)playNextSong();}); /* continuous loop */
+bgAudio.addEventListener("error",()=>{if(localMusic.on&&playlist.length>1)setTimeout(playNextSong,400);});
+async function loadMusicFiles(fileList){
+  const files=[...fileList].filter(f=>f.type.startsWith("audio/")||
+    /\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i.test(f.name));
+  if(!files.length){say("לא נמצאו קבצי מוזיקה בתיקייה 🎵");return;}
+  const rel=files[0].webkitRelativePath||"";
+  localMusic.folder=rel.includes("/")?rel.split("/")[0]:"";
+  localMusic.on=true;
+  setPlaylist(files.map(f=>({name:f.name,blob:f})));
+  playNextSong();
+  say("נטענו "+playlist.length+" שירים ונשמרו במכשיר, מנגן מעגלית 🎶");
+  try{await idbReplaceTracks(files);}
+  catch(e){say("השירים מנגנים, אבל לא הצלחתי לשמור אותם במכשיר");}}
+function setBgm(on){
+  if(on&&!playlist.length){say("קודם בחר תיקיית מוזיקה 📁");openSettings(true);return;}
+  localMusic.on=on;saveLocalMusic();renderMusic();
+  if(on){if(bgAudio.src&&bgAudio.paused)bgAudio.play().catch(()=>playNextSong());
+         else if(!bgAudio.src)playNextSong();}
+  else bgAudio.pause();}
+function stopBgm(){
+  localMusic.on=false;saveLocalMusic();
+  bgAudio.pause();try{bgAudio.currentTime=0;}catch(e){}
+  renderMusic();say("המוזיקה נעצרה ⏹️");}
+$("#musicFolderInput").addEventListener("change",e=>{loadMusicFiles(e.target.files);e.target.value="";});
+$("#musicFilesInput").addEventListener("change",e=>{loadMusicFiles(e.target.files);e.target.value="";});
+$("#nextSongBtn").onclick=()=>{localMusic.on=true;saveLocalMusic();playNextSong();};
+$("#stopSongBtn").onclick=()=>stopBgm();
+/* restore saved playlist on reopening — no need to pick the folder again */
+(async()=>{try{const rows=await idbLoadTracks();
+    if(rows.length){setPlaylist(rows);
+      if(localMusic.on){playNextSong();
+        /* browsers may block autoplay until first tap: resume then */
+        const resume=()=>{if(localMusic.on&&bgAudio.paused)bgAudio.play().catch(()=>{});
+          removeEventListener("pointerdown",resume);};
+        addEventListener("pointerdown",resume);}}
+  }catch(e){}
+  musicLoaded=true;renderMusic();})();
 
 /* ================= worlds ================= */
 const SEASONS={
@@ -843,7 +944,7 @@ let lastFit={w:0,h:0,side:0,chat:false};
 function chromeReserve(chatOpen){
   const short=innerHeight<=560;
   /* topbar+world+round+player+timer+actions+padding+margins (fixed CSS heights) */
-  let r=innerHeight<=420?152:short?198:286;
+  let r=innerHeight<=420?152:short?212:304;
   if(chatOpen)r+=short?72:146;
   return r;}
 function fitLayout(force=false){
@@ -876,6 +977,16 @@ $("#settingsBtn").addEventListener("click",e=>{e.stopPropagation();openSettings(
 $("#closeSettings").addEventListener("click",()=>openSettings(false));
 $("#backdrop").addEventListener("click",()=>openSettings(false));
 addEventListener("keydown",e=>{if(e.key==="Escape")openSettings(false);});
+function showSettingsTab(help){
+  $("#settingsTab").classList.toggle("hidden",help);
+  $("#helpTab").classList.toggle("hidden",!help);
+  $("#tabSettingsBtn").classList.toggle("on",!help);
+  $("#tabHelpBtn").classList.toggle("on",help);
+  $("#tabSettingsBtn").setAttribute("aria-selected",String(!help));
+  $("#tabHelpBtn").setAttribute("aria-selected",String(help));
+  $("#settings").scrollTop=0;}
+$("#tabSettingsBtn").onclick=()=>showSettingsTab(false);
+$("#tabHelpBtn").onclick=()=>showSettingsTab(true);
 
 /* ================= game logic ================= */
 function lines(){const L=[];const idx=(r,c)=>r*size+c;
@@ -1170,7 +1281,7 @@ $("#joinBtn").onclick=()=>{
 $("#shareBtn").onclick=async()=>{
   const link=location.origin+location.pathname+"?room="+currentCode;
   const text=`בוא נשחק X O! 🎲 פתח את הקישור, היכנס להגדרות ⚙️ ← אונליין עם חבר ← הקלד קוד ${currentCode} ולחץ הצטרף.\n${link}`;
-  try{if(navigator.share)await navigator.share({title:"XO-Zohar גרסה 25-12-2026 - 12",text,url:link});
+  try{if(navigator.share)await navigator.share({title:"XO-Zohar גרסה 25-12-2026 - 14",text,url:link});
       else{await navigator.clipboard.writeText(text);say("ההזמנה הועתקה 📤");}}
   catch(e){}};
 (function(){const q=new URLSearchParams(location.search).get("room");
@@ -1202,12 +1313,11 @@ function syncButtons(){
   $$("[data-size]").forEach(b=>b.classList.toggle("on",+b.dataset.size===size));
   $$("[data-run]").forEach(b=>{b.classList.toggle("on",+b.dataset.run===run);
     b.disabled=!(ALLOWED_RUNS[size]||[]).includes(+b.dataset.run);});
-  $$("[data-sym]").forEach(b=>b.classList.toggle("on",b.dataset.sym===mySym));
   $$("[data-diff]").forEach(b=>b.classList.toggle("on",b.dataset.diff===diff));
   $$("#modes [data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===mode));
 }
 $$("#modes [data-mode]").forEach(b=>b.onclick=()=>{
-  mode=b.dataset.mode;roundIndex=0;if(mode!=="online")oppPhoto="";syncButtons();
+  mode=b.dataset.mode;roundIndex=0;mySym="X";if(mode!=="online")oppPhoto="";syncButtons();
   $("#onlinePanel").classList.toggle("hidden",mode!=="online");
   $("#diffBlock").classList.toggle("hidden",mode!=="cpu");
   if(mode!=="online")$("#chatPanel").classList.add("hidden");
@@ -1217,7 +1327,6 @@ $$("#modes [data-mode]").forEach(b=>b.onclick=()=>{
 $$("[data-size]").forEach(b=>b.onclick=()=>{size=+b.dataset.size;clampRun();syncButtons();reset();});
 $$("[data-run]").forEach(b=>b.onclick=()=>{run=+b.dataset.run;syncButtons();reset();});
 $$("[data-diff]").forEach(b=>b.onclick=()=>{diff=b.dataset.diff;syncButtons();reset(false);});
-$$("[data-sym]").forEach(b=>b.onclick=()=>{if(mode==="online")return;mySym=b.dataset.sym;roundIndex=0;syncButtons();reset(false);});
 $("#newBtn").onclick=()=>newRound();
 $("#undoBtn").onclick=()=>{
   if(!canUndo())return;
@@ -1240,7 +1349,7 @@ $("#hintBtn").onclick=()=>{if(!canHint())return;
   say(`הרמז מסומן בצהוב 💡 (נשארו ${hintsLeft})`);
   setTimeout(()=>cell.style.outline="",1300);};
 $("#soundBtn").onclick=e=>{sound=!sound;e.target.textContent=sound?"🔊 צליל":"🔇 שקט";};
-$("#bgmBtn").onclick=()=>setBgm(!bgm.on);
+$("#bgmBtn").onclick=()=>setBgm(!localMusic.on);
 renderMusic();
 
 $("#fastBtn").onclick=e=>{fastMode=!fastMode;
@@ -1268,17 +1377,32 @@ function addFish(pair){
     if(x<0||x>86)vx*=-1;x=Math.max(0,Math.min(86,x));y=Math.max(2,Math.min(82,y));
     f.style.left=x+"%";f.style.top=y+"%";
     f.style.transform=`scaleX(${vx>0?-1:1})`;},50);
-  f.addEventListener("pointerdown",e=>{f.dataset.drag=1;f.setPointerCapture(e.pointerId);
-    hearts++;$("#hearts").textContent=hearts;
-    beep(420+CREATURES.findIndex(c=>c[0]===emoji)*55,.22);
+  let downX=0,downY=0,movedFish=false;
+  f.addEventListener("pointerdown",e=>{f.dataset.drag=1;movedFish=false;
+    downX=e.clientX;downY=e.clientY;f.setPointerCapture(e.pointerId);
     if(emoji==="🐡")f.style.fontSize="64px";});
   f.addEventListener("pointermove",e=>{if(!f.dataset.drag)return;
+    if(Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY)>8)movedFish=true;
     const r=t.getBoundingClientRect();
     x=(e.clientX-r.left)/r.width*100-5;y=(e.clientY-r.top)/r.height*100-5;
     x=Math.max(0,Math.min(86,x));y=Math.max(0,Math.min(82,y));
     f.style.left=x+"%";f.style.top=y+"%";});
   const drop=()=>{if(!f.dataset.drag)return;delete f.dataset.drag;vy=-.7;
-    f.style.fontSize="46px";beep(300,.15);};
+    f.style.fontSize="46px";
+    if(!movedFish){ /* tap: sound + music + animation */
+      hearts++;$("#hearts").textContent=hearts;
+      beep(420+CREATURES.findIndex(c=>c[0]===emoji)*55,.22);
+      f.classList.remove("dance");void f.offsetWidth;f.classList.add("dance");
+      const style=pickStyle();playSnippet(style);
+      say(emoji+" "+name+" שר! "+MUSIC[style].icon+" "+MUSIC[style].name);
+      const r=f.getBoundingClientRect();
+      ["🎵","🎶","🫧"].forEach((n,i)=>setTimeout(()=>{
+        const sp=document.createElement("span");sp.className="musicNote";sp.textContent=n;
+        sp.style.left=(r.left+r.width/2-12+(Math.random()*44-22))+"px";
+        sp.style.top=(r.top-8)+"px";document.body.appendChild(sp);
+        setTimeout(()=>sp.remove(),1750);},i*240));
+      setTimeout(()=>f.classList.remove("dance"),1650);
+    }else beep(300,.15);};
   f.addEventListener("pointerup",drop);f.addEventListener("pointercancel",drop);
   return f;
 }
