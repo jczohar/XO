@@ -35,6 +35,23 @@ body[data-world="snow"] .particle,body[data-world="space"] .particle{animation-n
 .prop.spin{animation:propSpin .7s ease}
 @keyframes bob{0%,100%{margin-top:0}50%{margin-top:-13px}}
 @keyframes propSpin{from{transform:rotate(0) scale(1)}40%{transform:rotate(200deg) scale(1.35)}to{transform:rotate(360deg) scale(1)}}
+
+/* seasonal worlds use inline gradient; falling particles for autumn/winter */
+body[data-particle="fall"] .particle{animation-name:fall}
+body[data-particle="sway"] .particle{animation-name:sway}
+@keyframes sway{from{transform:translateY(-6dvh) translateX(0) rotate(0)}50%{transform:translateY(50dvh) translateX(6vw) rotate(180deg)}to{transform:translateY(108dvh) translateX(-3vw) rotate(360deg)}}
+/* creature entertainment performance */
+.prop.perform{animation:performDance 1.7s ease-in-out;z-index:8}
+.prop.perform::before{content:"";position:absolute;left:50%;top:-46px;width:90px;height:120px;transform:translateX(-50%);
+ background:radial-gradient(ellipse at 50% 0%,#fffbe6cc,#ffe66d55 45%,transparent 72%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);pointer-events:none}
+.prop.perform::after{content:"✨";position:absolute;inset:-14px;font-size:20px;text-align:center;animation:winPulse .35s ease infinite alternate;pointer-events:none}
+@keyframes performDance{0%{transform:translateY(0) rotate(0) scale(1)}15%{transform:translateY(-26px) rotate(-14deg) scale(1.18)}
+ 30%{transform:translateY(0) rotate(12deg) scale(1.1)}45%{transform:translateY(-34px) rotate(180deg) scale(1.25)}
+ 60%{transform:translateY(0) rotate(190deg) scale(1.12)}75%{transform:translateY(-22px) rotate(346deg) scale(1.2)}
+ 100%{transform:translateY(0) rotate(360deg) scale(1)}}
+.musicNote{position:fixed;z-index:9;font-size:26px;pointer-events:none;animation:noteFloat 1.7s ease-out forwards;text-shadow:0 2px 8px #000}
+@keyframes noteFloat{from{transform:translateY(0) rotate(-8deg);opacity:1}to{transform:translateY(-110px) translateX(26px) rotate(16deg);opacity:0}}
+#seasonRow button,#musicRow button{flex:1 1 30%}
 /* rotating 3D X/O cubes */
 .cubeWrap{position:absolute;z-index:2;width:54px;height:54px;perspective:420px;pointer-events:none;opacity:.92}
 .cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:cubeSpin 11s linear infinite}
@@ -324,8 +341,16 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
   <div class="hint">המארח פותח חדר ושולח את הקוד לחבר. שניכם משחקים מאותו קישור, והצ'אט מופיע מתחת ללוח.</div>
  </div>
 
- <h3>עולם</h3>
- <div class="setRow" id="worldRow"></div>
+ <h3>🌍 עולמות לפי עונות השנה</h3>
+ <div class="hint" id="seasonHint"></div>
+ <div class="setRow" id="seasonRow" style="margin-top:6px"></div>
+ <div class="setRow" id="worldRow" style="margin-top:6px"></div>
+ <div class="hint">🎲 מחליף עולם בתוך העונה הנוכחית. אפשר גם לבחור עונה אחרת ולטייל בה.</div>
+
+ <h3>🎶 מוזיקה והופעות</h3>
+ <div class="hint">גע ביצור צף — הוא יופיע בהופעת בידור קצרה עם קטע מוזיקה בסגנון שמתאים לעולם, אחר בכל פעם. לחץ סגנון כדי לשמוע דוגמה ולבחור אותו למוזיקת הרקע.</div>
+ <div class="setRow" id="musicRow" style="margin-top:6px"></div>
+ <div class="setRow" style="margin-top:6px"><button id="bgmBtn">🎧 מוזיקת רקע: כבויה</button></div>
 
  <h3>צליל והתקנה</h3>
  <div class="setRow">
@@ -505,28 +530,184 @@ function beep(f=600,d=.12){ if(!sound)return; try{
   o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+d);}catch(e){} }
 function jingle(notes){notes.forEach((f,i)=>setTimeout(()=>beep(f,.22),i*140));}
 
+
+/* ================= music: original WebAudio snippets ================= */
+function audioCtx(){const ctx=beep.ctx||(beep.ctx=new (window.AudioContext||window.webkitAudioContext)());
+  if(ctx.state==="suspended")ctx.resume();return ctx;}
+const mf=m=>440*Math.pow(2,(m-69)/12); /* midi -> freq */
+/* motifs are original: [midiOffsetFromRoot, beats]; bass: offsets per bar */
+const MUSIC={
+ classical:{name:"קלאסי",icon:"🎻",bpm:96,wave:"triangle",root:60,swing:0,
+   melody:[[0,1],[4,1],[7,1],[12,1],[11,1],[7,1],[9,2],[7,1],[4,1],[2,1],[0,2]],
+   bass:[[-12,2],[-5,2],[-7,2],[-12,2]],arp:true,drums:0},
+ pop:{name:"פופ",icon:"🎤",bpm:118,wave:"sine",root:62,swing:0,
+   melody:[[0,.5],[0,.5],[4,.5],[7,.5],[9,1],[7,.5],[4,.5],[2,1],[0,.5],[2,.5],[4,1]],
+   bass:[[-12,.5],[-12,.5],[-5,.5],[-5,.5],[-7,.5],[-7,.5],[-12,1]],drums:1},
+ jazz:{name:"ג'אז",icon:"🎷",bpm:104,wave:"triangle",root:58,swing:.18,
+   melody:[[0,1],[3,1],[7,1],[10,1],[9,1],[7,1],[3,1],[5,1],[7,2]],
+   bass:[[-12,1],[-8,1],[-5,1],[-2,1],[-12,1],[-8,1],[-5,1],[-1,1]],drums:1},
+ rock:{name:"רוק",icon:"🎸",bpm:132,wave:"sawtooth",root:57,swing:0,
+   melody:[[0,.5],[0,.5],[3,.5],[0,.5],[5,1],[3,.5],[0,.5],[10,.5],[7,1]],
+   bass:[[-12,.5],[-12,.5],[-12,.5],[-12,.5],[-9,.5],[-9,.5],[-5,.5],[-5,.5]],drums:2,distort:true},
+ oriental:{name:"מזרחי",icon:"🪕",bpm:100,wave:"triangle",root:62,swing:0,
+   melody:[[0,1],[1,.5],[4,.5],[5,1],[4,.5],[1,.5],[0,1],[7,1],[5,.5],[4,.5],[1,1],[0,1]],
+   bass:[[-12,2],[-12,2],[-5,2],[-12,2]],drums:1,ornament:true},
+ electronic:{name:"אלקטרוני",icon:"🎛️",bpm:124,wave:"square",root:60,swing:0,
+   melody:[[0,.25],[7,.25],[12,.25],[7,.25],[10,.25],[7,.25],[12,.25],[15,.25],[12,.5],[7,.5],[0,.5]],
+   bass:[[-12,.5],[-12,.5],[-12,.5],[-12,.5],[-8,.5],[-8,.5],[-5,.5],[-5,.5]],drums:2},
+ folk:{name:"עממי",icon:"🪈",bpm:108,wave:"sine",root:64,swing:0,
+   melody:[[0,1],[2,1],[4,1],[7,1],[9,1],[7,1],[4,1],[2,1],[0,2]],
+   bass:[[-12,2],[-5,2],[-12,2],[-7,2]],drums:0},
+ latin:{name:"לטיני",icon:"💃",bpm:122,wave:"triangle",root:60,swing:0,
+   melody:[[7,.5],[7,.5],[9,.5],[12,.5],[11,.5],[9,.5],[7,1],[4,.5],[7,.5],[9,1]],
+   bass:[[-12,.75],[-5,.25],[-12,.5],[-5,.5],[-7,.75],[-2,.25],[-7,.5],[-5,.5]],drums:2},
+ blues:{name:"בלוז",icon:"🎺",bpm:88,wave:"sawtooth",root:57,swing:.15,
+   melody:[[12,1],[10,1],[7,1],[6,.5],[7,.5],[3,1],[0,2]],
+   bass:[[-12,1],[-5,1],[-12,1],[-2,1],[-12,1],[-5,1],[-7,1],[-2,1]],drums:1},
+};
+let lastStyle="";
+function pickStyle(styles){const pool=(styles||Object.keys(MUSIC)).filter(x=>x!==lastStyle);
+  return pool[Math.floor(Math.random()*pool.length)]||styles[0];}
+function playNote(ctx,t,freq,dur,type,vol,distort){
+  const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);
+  g.gain.exponentialRampToValueAtTime(.001,t+Math.max(dur,.08));
+  let node=o;
+  if(distort){const ws=ctx.createWaveShaper();const curve=new Float32Array(128);
+    for(let i=0;i<128;i++){const x=i/64-1;curve[i]=Math.tanh(2.2*x);}ws.curve=curve;
+    o.connect(ws);node=ws;}
+  node.connect(g).connect(ctx.destination);o.start(t);o.stop(t+dur+.05);}
+function playDrum(ctx,t,kind,vol){
+  if(kind==="kick"){const o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.14);
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);
+    o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.18);return;}
+  const len=ctx.sampleRate*.05,buf=ctx.createBuffer(1,len,ctx.sampleRate),
+    d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+  const src=ctx.createBufferSource();src.buffer=buf;
+  const f=ctx.createBiquadFilter();f.type="highpass";f.frequency.value=kind==="hat"?7000:1800;
+  const g=ctx.createGain();g.gain.value=vol;
+  src.connect(f).connect(g).connect(ctx.destination);src.start(t);}
+function playSnippet(styleId,volScale=1){
+  if(!sound||!MUSIC[styleId])return 0;
+  lastStyle=styleId;
+  try{const ctx=audioCtx(),st=MUSIC[styleId],beat=60/st.bpm,t0=ctx.currentTime+.03;
+    let t=t0,step=0;
+    for(const [off,beats] of st.melody){
+      const sw=(step%2&&st.swing)?st.swing*beat:0;
+      playNote(ctx,t+sw,mf(st.root+off),beats*beat*.92,st.wave,.16*volScale,st.distort);
+      if(st.arp)playNote(ctx,t+sw,mf(st.root+off+12),beats*beat*.6,"sine",.05*volScale);
+      if(st.ornament&&beats>=1)playNote(ctx,t+sw+beats*beat*.55,mf(st.root+off+1),.09,st.wave,.07*volScale);
+      t+=beats*beat;step++;}
+    let bt=t0;
+    for(const [off,beats] of st.bass){
+      playNote(ctx,bt,mf(st.root+off),beats*beat*.9,"sine",.13*volScale);bt+=beats*beat;}
+    const total=Math.max(t,bt)-t0;
+    if(st.drums)for(let i=0;i*beat/2<total;i++){
+      const dt=t0+i*beat/2+(i%2&&st.swing?st.swing*beat:0);
+      if(i%4===0)playDrum(ctx,dt,"kick",.22*volScale);
+      if(st.drums>1&&i%4===2)playDrum(ctx,dt,"snare",.12*volScale);
+      playDrum(ctx,dt,"hat",(i%2?.035:.06)*volScale);}
+    return total;
+  }catch(e){return 0;}}
+function performCreature(el,emoji){
+  el.classList.remove("spin","perform");void el.offsetWidth;el.classList.add("perform");
+  const style=pickStyle(world.music),dur=playSnippet(style);
+  say(emoji+" הופעה! "+MUSIC[style].icon+" "+MUSIC[style].name);
+  const r=el.getBoundingClientRect();
+  ["🎵","🎶","✨","🎵"].forEach((n,i)=>setTimeout(()=>{
+    const s=document.createElement("span");s.className="musicNote";s.textContent=n;
+    s.style.left=(r.left+r.width/2-12+(Math.random()*50-25))+"px";
+    s.style.top=(r.top-8)+"px";document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1750);},i*260));
+  setTimeout(()=>el.classList.remove("perform"),1750);}
+/* background music */
+let bgm={on:false,style:"pop"};
+try{bgm={...bgm,...JSON.parse(localStorage.getItem("xo-bgm")||"{}")};}catch(e){}
+let bgmTimer=null;
+function saveBgm(){localStorage.setItem("xo-bgm",JSON.stringify(bgm));}
+function bgmLoop(){if(!bgm.on)return;const d=playSnippet(bgm.style,.45);
+  bgmTimer=setTimeout(bgmLoop,Math.max(1600,(d||2.4)*1000+350));}
+function renderMusic(){
+  const row=$("#musicRow");if(!row)return;row.innerHTML="";
+  Object.entries(MUSIC).forEach(([id,st])=>{const b=document.createElement("button");
+    b.textContent=st.icon+" "+st.name;b.classList.toggle("on",bgm.style===id);
+    b.onclick=()=>{bgm.style=id;saveBgm();renderMusic();playSnippet(id);
+      say("🎶 "+st.name);};
+    row.appendChild(b);});
+  $("#bgmBtn").textContent=bgm.on?"🎧 מוזיקת רקע: דולקת ("+MUSIC[bgm.style].name+")":"🎧 מוזיקת רקע: כבויה";
+  $("#bgmBtn").classList.toggle("on",bgm.on);}
+function setBgm(on){bgm.on=on;saveBgm();clearTimeout(bgmTimer);renderMusic();
+  if(on)bgmLoop();}
+
 /* ================= worlds ================= */
+const SEASONS={
+ spring:{name:"אביב",icon:"🌸"},
+ summer:{name:"קיץ",icon:"☀️"},
+ autumn:{name:"סתיו",icon:"🍂"},
+ winter:{name:"חורף",icon:"❄️"}};
+function seasonOf(d=new Date()){const m=d.getMonth();
+  if(m>=2&&m<=4)return"spring"; if(m>=5&&m<=7)return"summer";
+  if(m>=8&&m<=10)return"autumn"; return"winter";}
 const WORLDS=[
- {id:"space",name:"חלל עמוק 🚀",big:"🪐",char:"👨‍🚀",particle:"#fff",props:["🚀","👽","⭐","🌙","🛸","☄️","🛰️"],
-  say:["לכוכבים! ✨","איזה מהלך קוסמי","היזהר מחור שחור!"]},
- {id:"ocean",name:"מעמקי הים 🌊",big:"🐳",char:"🤿",particle:"#bff3ff",props:["🐙","🦑","🐢","🦀","🪼","🐚","🦈"],
-  say:["צלילה נעימה! 🫧","הדגים צופים בך","גל גדול מתקרב!"]},
- {id:"jungle",name:"ג'ונגל פראי 🌴",big:"🌴",char:"🦁",particle:"#d8ffb0",props:["🦜","🐒","🦋","🐸","🍌","🦎","🌺"],
-  say:["שאגה! 🦁","הקופים מריעים","זהירות, נחש! 🐍"]},
- {id:"snow",name:"ארץ השלג ❄️",big:"🏔️",char:"⛄",particle:"#ffffff",props:["🐧","🦌","🎿","🧊","🦉","⛷️","🌨️"],
-  say:["קר פה! 🥶","איש השלג מחייך","מהלך קפוא ומדויק"]},
- {id:"volcano",name:"הר געש 🌋",big:"🌋",char:"🦖",particle:"#ffb703",props:["🔥","🦕","🌋","💥","🦎","☄️","🪨"],
-  say:["חם חם חם! 🔥","הדינוזאור רעב","התפרצות קרובה!"]},
- {id:"desert",name:"שקיעה במדבר 🏜️",big:"🌵",char:"🐪",particle:"#ffe3b3",props:["🦂","🌴","☀️","🦅","🏺","🐍","✨"],
-  say:["שקיעה מופלאה 🌅","הגמל מאשר","אואזיס באופק!"]},
+ /* ---- אביב ---- */
+ {id:"blossom",season:"spring",name:"פריחת אביב 🌸",big:"🌸",char:"🧚",particle:"#ffd6ec",particleMode:"sway",
+  bg:"linear-gradient(180deg,#ffe3f1,#ffb7d5 42%,#7ecb7e 78%,#2e7d4f)",music:["classical","folk","pop"],
+  props:["🦋","🐝","🌷","🐦","🌼","🐞","🌱"],say:["האביב הגיע! 🌸","פרפרים בכל מקום","ריח של פריחה"]},
+ {id:"springrain",season:"spring",name:"גשם אביבי 🌦️",big:"🌈",char:"🐸",particle:"#bfe8ff",particleMode:"fall",
+  bg:"linear-gradient(180deg,#a8d8f0,#6fb7d9 42%,#4d9e6b 78%,#1f5c3a)",music:["jazz","classical","folk"],
+  props:["☔","🌈","🐸","🦆","🌿","💧","🌷"],say:["גשם של ברכה 🌦️","הצפרדע שרה","קשת בענן!"]},
+ {id:"hive",season:"spring",name:"כוורת ודבורים 🍯",big:"🍯",char:"🐝",particle:"#ffe9a3",particleMode:"drift",
+  bg:"linear-gradient(180deg,#fff3c4,#ffd166 42%,#a8c256 78%,#4a7c2f)",music:["folk","pop","latin"],
+  props:["🐝","🍯","🌼","🦋","🐻","🌸","☀️"],say:["דבש מתוק! 🍯","זמזום אביבי","הדבורים עובדות"]},
+ /* ---- קיץ ---- */
+ {id:"beach",season:"summer",name:"חוף הים 🏖️",big:"🏖️",char:"🦩",particle:"#fff3b3",particleMode:"drift",
+  bg:"linear-gradient(180deg,#8fe3ff,#35b6e8 40%,#ffe3a3 76%,#f4b860)",music:["pop","latin","electronic"],
+  props:["🦀","🐚","🏄","🍦","⛱️","🐬","⭐"],say:["ים ושמש! ☀️","גלידה לפני מהלך","הגלים מריעים"]},
+ {id:"ocean",season:"summer",name:"מעמקי הים 🌊",big:"🐳",char:"🤿",particle:"#bff3ff",particleMode:"drift",
+  bg:"linear-gradient(180deg,#7fd8f7,#1d7fb8 45%,#0b4f7c 80%,#06304f)",music:["jazz","electronic","classical"],
+  props:["🐙","🦑","🐢","🦀","🪼","🐚","🦈"],say:["צלילה נעימה! 🫧","הדגים צופים בך","גל גדול מתקרב!"]},
+ {id:"jungle",season:"summer",name:"ג'ונגל פראי 🌴",big:"🌴",char:"🦁",particle:"#d8ffb0",particleMode:"drift",
+  bg:"linear-gradient(180deg,#b8f0c8,#2e9e5b 45%,#14663a 80%,#083d22)",music:["latin","folk","rock"],
+  props:["🦜","🐒","🦋","🐸","🍌","🦎","🌺"],say:["שאגה! 🦁","הקופים מריעים","זהירות, נחש! 🐍"]},
+ {id:"desert",season:"summer",name:"שקיעה במדבר 🏜️",big:"🌵",char:"🐪",particle:"#ffe3b3",particleMode:"drift",
+  bg:"linear-gradient(180deg,#ffd9a0,#f4a259 45%,#d97b36 78%,#8a4b1d)",music:["oriental","folk","blues"],
+  props:["🦂","🌴","☀️","🦅","🏺","🐍","✨"],say:["שקיעה מופלאה 🌅","הגמל מאשר","אואזיס באופק!"]},
+ /* ---- סתיו ---- */
+ {id:"autumnforest",season:"autumn",name:"יער סתיו 🍂",big:"🍁",char:"🦊",particle:"#ffb36b",particleMode:"sway",
+  bg:"linear-gradient(180deg,#ffd9a0,#e07a3f 42%,#9c4a1f 76%,#4a2410)",music:["folk","classical","jazz"],
+  props:["🦉","🍄","🦊","🍁","🐿️","🎃","🌰"],say:["עלים נושרים 🍂","השועל חכם","ריח של סתיו"]},
+ {id:"autumnfog",season:"autumn",name:"ערפל סתיו 🌫️",big:"🌙",char:"🦉",particle:"#cfd8e6",particleMode:"fall",
+  bg:"linear-gradient(180deg,#8fa3bf,#5a6b8a 42%,#3a4666 76%,#1c2338)",music:["blues","jazz","classical"],
+  props:["🦉","🦇","🍂","🕯️","🍄","🌙","🦔"],say:["ערפל מסתורי 🌫️","הינשוף צופה","שקט סתווי"]},
+ {id:"harvest",season:"autumn",name:"קציר וענבים 🍇",big:"🍇",char:"🐌",particle:"#e6c8ff",particleMode:"sway",
+  bg:"linear-gradient(180deg,#ffe0b3,#d98cb3 40%,#8a5aa8 74%,#3d2a5c)",music:["oriental","latin","folk"],
+  props:["🍇","🍷","🧺","🌾","🍎","🐌","🦉"],say:["בציר שמח! 🍇","יין טוב ומהלך טוב","הקציר בעיצומו"]},
+ {id:"volcano",season:"autumn",name:"הר געש 🌋",big:"🌋",char:"🦖",particle:"#ffb703",particleMode:"drift",
+  bg:"linear-gradient(180deg,#2b0a0a,#7a1a0d 45%,#c1440e 78%,#3d0d04)",music:["rock","electronic","blues"],
+  props:["🔥","🦕","🌋","💥","🦎","☄️","🪨"],say:["חם חם חם! 🔥","הדינוזאור רעב","התפרצות קרובה!"]},
+ /* ---- חורף ---- */
+ {id:"snow",season:"winter",name:"ארץ השלג ❄️",big:"🏔️",char:"⛄",particle:"#ffffff",particleMode:"fall",
+  bg:"linear-gradient(180deg,#cfeaff,#7fb8e8 45%,#3d6fb8 80%,#1d3a6b)",music:["classical","pop","folk"],
+  props:["🐧","🦌","🎿","🧊","🦉","⛷️","🌨️"],say:["קר פה! 🥶","איש השלג מחייך","מהלך קפוא ומדויק"]},
+ {id:"frozenforest",season:"winter",name:"יער קפוא 🌲",big:"🌲",char:"🦌",particle:"#e8f6ff",particleMode:"fall",
+  bg:"linear-gradient(180deg,#b8d9f0,#5a8ab8 42%,#2a4a6e 76%,#101f33)",music:["classical","folk","blues"],
+  props:["🦉","🐺","🌲","❄️","🦌","🧊","🌙"],say:["שקט קפוא 🌲","הזאב מיילל","עקבות בשלג"]},
+ {id:"space",season:"winter",name:"חלל עמוק 🚀",big:"🪐",char:"👨‍🚀",particle:"#ffffff",particleMode:"fall",
+  bg:"linear-gradient(180deg,#05010f,#1b0b3d 45%,#3b1163 75%,#0b1026)",music:["electronic","rock","jazz"],
+  props:["🚀","👽","⭐","🌙","🛸","☄️","🛰️"],say:["לכוכבים! ✨","איזה מהלך קוסמי","היזהר מחור שחור!"]},
 ];
-let world=WORLDS[Math.floor(Math.random()*WORLDS.length)];
+const currentSeason=seasonOf();
+const seasonWorlds=sn=>WORLDS.filter(w=>w.season===sn);
+let seasonFilter=localStorage.getItem("xo-season-filter")||"current";
+let world=seasonWorlds(currentSeason)[Math.floor(Math.random()*seasonWorlds(currentSeason).length)];
 function say(text){$("#charBubble").textContent=text;}
 function setWorld(w,announce=true){
-  world=w;document.body.dataset.world=w.id;
+  world=w;document.body.dataset.world=w.id;document.body.dataset.particle=w.particleMode||"drift";
+  $("#scene").style.background=w.bg||"";
   $("#bigScene").textContent=w.big;
   $("#charFace").textContent=w.char;
-  $("#worldName").textContent=w.name;
+  $("#worldName").textContent=SEASONS[w.season].icon+" "+SEASONS[w.season].name+" · "+w.name;
   $$("#worldRow [data-world]").forEach(b=>b.classList.toggle("on",b.dataset.world===w.id));
   buildParticles();buildProps();
   if(announce){say(w.say[0]);jingle([523,659,784]);}
@@ -548,11 +729,7 @@ function buildProps(){
     const el=document.createElement("div");el.className="prop";el.textContent=emoji;
     el.style.left=spots[i][0]+"vw";el.style.top=spots[i][1]+"dvh";
     el.style.animationDelay=(Math.random()*2)+"s";
-    makeDraggable(el,()=>{
-      el.classList.remove("spin");void el.offsetWidth;el.classList.add("spin");
-      beep(500+Math.random()*800,.18);
-      say(world.say[Math.floor(Math.random()*world.say.length)]);
-    });
+    makeDraggable(el,()=>performCreature(el,emoji));
     box.appendChild(el);});
 }
 function makeDraggable(el,onTap){
@@ -571,12 +748,31 @@ function makeDraggable(el,onTap){
   el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
 }
 $("#worldBtn").onclick=()=>{
-  let next;do{next=WORLDS[Math.floor(Math.random()*WORLDS.length)];}while(next===world);
+  const pool=seasonWorlds(currentSeason);let next;
+  do{next=pool[Math.floor(Math.random()*pool.length)];}while(pool.length>1&&next===world);
   setWorld(next);};
-$("#character").onclick=()=>{say(world.say[Math.floor(Math.random()*world.say.length)]);beep(880,.15);};
-WORLDS.forEach(w=>{const b=document.createElement("button");
-  b.dataset.world=w.id;b.textContent=w.name.split(" ")[0]+" "+w.big;
-  b.onclick=()=>setWorld(w);$("#worldRow").appendChild(b);});
+$("#character").onclick=()=>{say(world.say[Math.floor(Math.random()*world.say.length)]);
+  playSnippet(pickStyle(world.music));};
+function renderWorldRows(){
+  $("#seasonHint").textContent="העונה עכשיו: "+SEASONS[currentSeason].icon+" "+SEASONS[currentSeason].name+
+    " — המשחק נפתח בעולם של העונה.";
+  const sRow=$("#seasonRow");sRow.innerHTML="";
+  [["current","העונה הנוכחית "+SEASONS[currentSeason].icon],
+   ...Object.entries(SEASONS).map(([k,v])=>[k,v.icon+" "+v.name]),
+   ["all","🌍 הכול"]].forEach(([k,label])=>{
+    const b=document.createElement("button");b.textContent=label;
+    b.classList.toggle("on",seasonFilter===k);
+    b.onclick=()=>{seasonFilter=k;localStorage.setItem("xo-season-filter",k);renderWorldRows();beep(660,.08);};
+    sRow.appendChild(b);});
+  const pool=seasonFilter==="all"?WORLDS:
+    seasonWorlds(seasonFilter==="current"?currentSeason:seasonFilter);
+  const wRow=$("#worldRow");wRow.innerHTML="";
+  pool.forEach(w=>{const b=document.createElement("button");
+    b.dataset.world=w.id;b.textContent=w.big+" "+w.name.replace(/\s*\S+$/,"");
+    b.classList.toggle("on",w.id===world.id);
+    b.onclick=()=>{setWorld(w);renderWorldRows();};wRow.appendChild(b);});
+}
+renderWorldRows();
 /* 3D cubes faces */
 [["#cube1","X"],["#cube2","O"]].forEach(([sel,main])=>{
   $(sel).innerHTML=[main,main==="X"?"O":"X",main,main==="X"?"O":"X",main,main==="X"?"O":"X"]
@@ -959,6 +1155,8 @@ $("#hintBtn").onclick=()=>{if(!canHint())return;
   say(`הרמז מסומן בצהוב 💡 (נשארו ${hintsLeft})`);
   setTimeout(()=>cell.style.outline="",1300);};
 $("#soundBtn").onclick=e=>{sound=!sound;e.target.textContent=sound?"🔊 צליל":"🔇 שקט";};
+$("#bgmBtn").onclick=()=>setBgm(!bgm.on);
+renderMusic();
 
 $("#fastBtn").onclick=e=>{fastMode=!fastMode;
   e.target.textContent=fastMode?"⏱️ מצב מהיר: פעיל (15 שניות)":"⏱️ מצב מהיר: כבוי";
@@ -1032,7 +1230,7 @@ if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch((
 /* ================= start ================= */
 setWorld(world,false);
 renderRecords();renderDaily();syncButtons();renderProfile();reset(false);
-say("שלום! גע ביצורים הצפים, 🎲 לעולם חדש");
+say("שלום! גע ביצור צף להופעה מוזיקלית 🎶, 🎲 לעולם חדש של העונה");
 </script>
 </body>
 </html>
