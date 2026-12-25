@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>XO-Zohar גרסה 25-12-2026 - 15</title>
-<!-- VERSION: XO-Zohar גרסה 25-12-2026 - 15 | בכל עדכון: עדכן תאריך שינוי אחרון (DD-MM-YYYY), הגדל nn באחד, ועדכן CACHE ב-sw.js לאותו מספר. -->
+<title>XO-Zohar גרסה 25-12-2026 - 16</title>
+<!-- VERSION: XO-Zohar גרסה 25-12-2026 - 16 | בכל עדכון: עדכן תאריך שינוי אחרון (DD-MM-YYYY), הגדל nn באחד, ועדכן CACHE ב-sw.js לאותו מספר. -->
 <meta name="theme-color" content="#0b1026">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -151,6 +151,11 @@ body.settings-open .prop,body.settings-open #character{pointer-events:none!impor
 .setRow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .setRow button{flex:1;padding:11px 8px;font-size:15px;white-space:nowrap}
 .setRow input{flex:1;min-width:120px;border:0;border-radius:999px;padding:11px 14px;font-size:16px;text-align:center}
+#onlineBanner{width:min(96vw,560px);margin:6px auto;padding:10px 12px;border-radius:18px;background:#141c3fe6;border:2px solid #ffb703;box-shadow:0 0 24px #ffb70366;text-align:center;flex:none}
+#onlineBannerMsg{font-weight:900;font-size:16px;color:#ffe66d}
+#onlineCodeBig{font-size:44px;font-weight:900;letter-spacing:8px;color:#fff;line-height:1.15;direction:ltr}
+#onlineBanner .setRow{justify-content:center;margin-top:6px}
+#onlineBanner button{flex:0 1 auto;padding:11px 18px;font-size:16px;font-weight:800}
 #roomInfo{text-align:center;font-weight:800;margin-top:8px;color:#ffd166;min-height:22px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:5px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
@@ -262,7 +267,7 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
 
 <div class="wrap">
  <div class="topbar">
-  <h1 dir="auto">XO-<span class="zohar">Zohar</span> <span class="verSmall">גרסה 25-12-2026 - 15</span></h1>
+  <h1 dir="auto">XO-<span class="zohar">Zohar</span> <span class="verSmall">גרסה 25-12-2026 - 16</span></h1>
   <div class="topActions">
    <button id="settingsBtn" title="הגדרות" aria-label="הגדרות">⚙️</button>
    <button id="worldBtn" title="עולם חדש">🎲</button>
@@ -279,6 +284,14 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
    <div class="pSide" id="oppSide"><span id="oppAvatar"></span><span class="pInfo"><span class="pName" id="oppNameLbl">יריב</span><span class="pScore" id="oppScore">0</span></span><span class="pSym" id="oppSymLbl">O</span><span class="turnMark" aria-hidden="true">▼</span></div>
   </div>
   <div id="timerWrap"><div id="timerBar"></div></div>
+  <div id="onlineBanner" class="hidden">
+   <div id="onlineBannerMsg">פותח חדר…</div>
+   <div id="onlineCodeBig"></div>
+   <div class="setRow">
+    <button id="onlineShareBtn" class="hidden">📤 שתף הזמנה לחבר</button>
+    <button id="onlineRetryBtn" class="hidden">🔁 נסה שוב</button>
+   </div>
+  </div>
   <div id="boardZone"><div id="board"></div></div>
   <div class="actionRow">
    <button id="newBtn">סיבוב חדש</button>
@@ -451,10 +464,10 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
 
  <h3>👥 איך מזמינים חבר למשחק?</h3>
  <div class="help"><ol>
-  <li>בחר למעלה <b>אונליין עם חבר</b> וכתוב את שמך.</li>
-  <li>לחץ <b>פתח חדר</b> — תקבל קוד בן 4 תווים.</li>
+  <li>בחר <b>אונליין עם חבר</b> — החדר נפתח מיד והקוד מופיע בגדול במסך הראשי.</li>
+  <li>אין צורך בלחיצה נוספת. אם החיבור נכשל, יופיע כפתור <b>🔁 נסה שוב</b>.</li>
   <li>לחץ <b>📤 שתף הזמנה לחבר</b> ושלח ב־WhatsApp, או שלח לו את הקוד והקישור למשחק.</li>
-  <li>החבר פותח את הקישור, נכנס להגדרות ⚙️, בוחר <b>אונליין עם חבר</b>, מקליד את הקוד ולוחץ <b>הצטרף</b>.</li>
+  <li>החבר פותח את קישור ההזמנה ומתחבר אוטומטית, או נכנס להגדרות ⚙️ ← אונליין עם חבר, מקליד את הקוד ולוחץ <b>הצטרף</b>.</li>
   <li>שניכם חייבים להיות באותו קישור, והמארח נשאר במשחק עד הסוף.</li>
  </ol></div>
 
@@ -468,7 +481,7 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
 </aside>
 
 <script>
-const VERSION="XO-Zohar גרסה 25-12-2026 - 15"; // VERSION: update date + increment nn on every change; keep sw.js CACHE in sync.
+const VERSION="XO-Zohar גרסה 25-12-2026 - 16"; // VERSION: update date + increment nn on every change; keep sw.js CACHE in sync.
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 /* All game settings persist in localStorage ("xo-settings") and are
@@ -967,28 +980,30 @@ applyCellStyle();
    never from live element heights or game state. Small height changes
    (mobile URL bar showing/hiding on tap) are ignored while the board
    still fits, so the board never jumps after the first click. */
-let lastFit={w:0,h:0,side:0,chat:false};
-function chromeReserve(chatOpen){
+let lastFit={w:0,h:0,side:0,chat:false,banner:false};
+function chromeReserve(chatOpen,bannerOpen){
   const short=innerHeight<=560;
   /* topbar+world+round+player+timer+actions+padding+margins (fixed CSS heights) */
   let r=innerHeight<=420?152:short?222:314;
   if(chatOpen)r+=short?72:146;
+  if(bannerOpen)r+=short?118:138;
   return r;}
 function fitLayout(force=false){
   const boardEl=$("#board");if(!boardEl)return;
   const chatOpen=!$("#chatPanel").classList.contains("hidden");
+  const bannerOpen=!$("#onlineBanner").classList.contains("hidden");
   const w=innerWidth,h=innerHeight;
-  const availH=h-chromeReserve(chatOpen);
+  const availH=h-chromeReserve(chatOpen,bannerOpen);
   const availW=Math.min(w-20,560);
   let side=Math.floor(Math.min(availW,availH));
   side=Math.max(120,side);
-  if(!force&&lastFit.side&&chatOpen===lastFit.chat){
+  if(!force&&lastFit.side&&chatOpen===lastFit.chat&&bannerOpen===lastFit.banner){
     const dw=Math.abs(w-lastFit.w),dh=Math.abs(h-lastFit.h);
     /* ignore browser-chrome height wobble; keep size if it still fits */
     if(dw<=2&&dh<90&&lastFit.side<=Math.min(availW,availH)+2)return;
-    if(side===lastFit.side){lastFit={w,h,side,chat:chatOpen};return;}
+    if(side===lastFit.side){lastFit={w,h,side,chat:chatOpen,banner:bannerOpen};return;}
   }
-  lastFit={w,h,side,chat:chatOpen};
+  lastFit={w,h,side,chat:chatOpen,banner:bannerOpen};
   boardEl.style.width=side+"px";}
 fitLayout(true);
 addEventListener("resize",()=>requestAnimationFrame(()=>fitLayout()));
@@ -1070,7 +1085,7 @@ function newRound(){
 }
 function status(msg){
   if(msg){statusMsg=msg;renderRoundInfo();renderTurnMark();return;}
-  statusMsg=(mode==="online"&&!onlineReady)?"ממתין לחבר… פתח הגדרות ⚙️":"";
+  statusMsg=(mode==="online"&&!onlineReady)?(currentCode?`ממתין לחבר… קוד החדר: ${currentCode}`:"פותח חדר…"):"";
   renderRoundInfo();renderTurnMark();
   if(!over)updateControls();
 }
@@ -1252,7 +1267,7 @@ function setupConn(c){
   conn=c;
   conn.on("open",()=>{onlineReady=true;
     conn.send({t:"hello",name:myName(),photo:profile.thumb||"",size,run,round:roundIndex});
-    $("#chatPanel").classList.remove("hidden");openSettings(false);status();fitLayout(true);});
+    $("#chatPanel").classList.remove("hidden");openSettings(false);hideOnlineBanner();status();fitLayout(true);});
   conn.on("data",d=>{
     if(d.t==="hello"){oppName=d.name||"חבר";
       oppPhoto=(typeof d.photo==="string"&&d.photo.startsWith("data:image/")&&d.photo.length<60000)?d.photo:"";
@@ -1287,33 +1302,78 @@ function setupConn(c){
     }
     if(d.t==="chat"){addChat(oppName,d.text);say("הודעה מהיריב 💬");}
   });
-  conn.on("close",()=>{onlineReady=false;status("החבר התנתק");});
+  conn.on("close",()=>{onlineReady=false;showOnlineBanner("החבר התנתק 😕 לחץ נסה שוב כדי לפתוח חדר חדש","",true);status("החבר התנתק");});
 }
-$("#hostBtn").onclick=()=>{
-  const code=Math.random().toString(36).slice(2,6).toUpperCase();
-  isHost=true;mySym="X";roundIndex=0;syncButtons();reset(false);
-  peer=new Peer("zohar-xo-"+code);
-  peer.on("open",()=>{currentCode=code;$("#shareBtn").classList.remove("hidden");
-    $("#roomInfo").textContent=`קוד החדר שלך: ${code} — שלח אותו לחבר`;});
+let onlineBusy=false,onlineTimer=null,lastJoinCode="";
+function showOnlineBanner(msg,code="",retry=false){
+  $("#onlineBanner").classList.remove("hidden");
+  $("#onlineBannerMsg").textContent=msg;
+  $("#onlineCodeBig").textContent=code;
+  $("#onlineShareBtn").classList.toggle("hidden",!code);
+  $("#onlineRetryBtn").classList.toggle("hidden",!retry);
+  $("#roomInfo").textContent=code?`קוד החדר שלך: ${code} — שלח אותו לחבר`:msg;
+  $("#shareBtn").classList.toggle("hidden",!code);
+  fitLayout(true);}
+function hideOnlineBanner(){$("#onlineBanner").classList.add("hidden");fitLayout(true);}
+function onlineError(msg){
+  onlineBusy=false;clearTimeout(onlineTimer);
+  if(peer){try{peer.destroy();}catch(e){}peer=null;}
+  currentCode="";
+  showOnlineBanner(msg,"",true);status(msg);}
+function peerUnavailable(){
+  return typeof Peer==="undefined";}
+function hostRoom(){
+  if(onlineBusy||onlineReady)return;
+  onlineBusy=true;isHost=true;mySym="X";roundIndex=0;currentCode="";lastJoinCode="";
+  syncButtons();reset(false);openSettings(false);
+  showOnlineBanner("פותח חדר… רגע אחד ⏳");
+  if(peerUnavailable()){onlineError("לא הצלחתי לטעון את שירות האונליין. בדוק אינטרנט ולחץ נסה שוב 🔁");return;}
+  if(peer){try{peer.destroy();}catch(e){}}
+  const code=Array.from({length:4},()=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*31)]).join("");
+  try{peer=new Peer("zohar-xo-"+code);}catch(e){onlineError("פתיחת החדר נכשלה. לחץ נסה שוב 🔁");return;}
+  clearTimeout(onlineTimer);
+  onlineTimer=setTimeout(()=>{if(!currentCode)onlineError("החיבור לשרת האונליין מתעכב. בדוק אינטרנט ולחץ נסה שוב 🔁");},12000);
+  peer.on("open",()=>{onlineBusy=false;clearTimeout(onlineTimer);currentCode=code;
+    showOnlineBanner("החדר פתוח! שלח לחבר את הקוד או את ההזמנה 👇",code);
+    status();say(`החדר פתוח! הקוד שלך ${code} 👥`);});
   peer.on("connection",setupConn);
-  peer.on("error",e=>{$("#roomInfo").textContent="שגיאת חיבור: "+e.type;});
-};
-$("#joinBtn").onclick=()=>{
-  const code=$("#joinCode").value.trim().toUpperCase();if(!code)return;
-  isHost=false;mySym="O";roundIndex=0;syncButtons();reset(false);
-  peer=new Peer();
+  peer.on("error",e=>{
+    if(e&&e.type==="unavailable-id"){onlineBusy=false;hostRoom();return;}
+    onlineError("שגיאת חיבור לאונליין. בדוק אינטרנט ולחץ נסה שוב 🔁");});
+  peer.on("disconnected",()=>{if(!onlineReady&&currentCode)showOnlineBanner("החיבור לשרת נותק. לחץ נסה שוב 🔁","",true);});
+}
+function joinRoom(code){
+  code=(code||"").trim().toUpperCase();
+  if(!code){showOnlineBanner("הקלד קוד חדר בהגדרות ⚙️ ואז לחץ הצטרף","",false);return;}
+  if(onlineBusy||onlineReady)return;
+  onlineBusy=true;isHost=false;mySym="O";roundIndex=0;currentCode=code;lastJoinCode=code;
+  syncButtons();reset(false);openSettings(false);
+  showOnlineBanner(`מתחבר לחדר ${code}… ⏳`,code);
+  if(peerUnavailable()){onlineError("לא הצלחתי לטעון את שירות האונליין. בדוק אינטרנט ולחץ נסה שוב 🔁");return;}
+  if(peer){try{peer.destroy();}catch(e){}}
+  try{peer=new Peer();}catch(e){onlineError("ההצטרפות נכשלה. לחץ נסה שוב 🔁");return;}
+  clearTimeout(onlineTimer);
+  onlineTimer=setTimeout(()=>{if(!onlineReady)onlineError(`לא נמצא חדר ${code}. בדוק שהחבר פתח חדר ושהקוד נכון, ולחץ נסה שוב 🔁`);},12000);
   peer.on("open",()=>setupConn(peer.connect("zohar-xo-"+code,{reliable:true})));
-  peer.on("error",()=>{$("#roomInfo").textContent="לא נמצא חדר עם הקוד הזה";});
-};
-$("#shareBtn").onclick=async()=>{
+  peer.on("error",()=>onlineError(`לא נמצא חדר ${code}. בדוק שהחבר פתח חדר ושהקוד נכון, ולחץ נסה שוב 🔁`));
+}
+$("#hostBtn").onclick=()=>hostRoom();
+$("#joinBtn").onclick=()=>joinRoom($("#joinCode").value);
+$("#onlineRetryBtn").onclick=()=>{onlineBusy=false;if(!isHost&&lastJoinCode)joinRoom(lastJoinCode);else hostRoom();};
+async function shareInvite(){
+  if(!currentCode)return;
   const link=location.origin+location.pathname+"?room="+currentCode;
-  const text=`בוא נשחק X O! 🎲 פתח את הקישור, היכנס להגדרות ⚙️ ← אונליין עם חבר ← הקלד קוד ${currentCode} ולחץ הצטרף.\n${link}`;
-  try{if(navigator.share)await navigator.share({title:"XO-Zohar גרסה 25-12-2026 - 15",text,url:link});
-      else{await navigator.clipboard.writeText(text);say("ההזמנה הועתקה 📤");}}
-  catch(e){}};
+  const text=`בוא נשחק X O! 🎲 פתח את הקישור — המשחק יחבר אותך לחדר שלי אוטומטית. הקוד: ${currentCode}\n${link}`;
+  try{if(navigator.share)await navigator.share({title:VERSION,text,url:link});
+      else{await navigator.clipboard.writeText(text);say("ההזמנה הועתקה — הדבק ושלח לחבר 📤");}}
+  catch(e){}}
+$("#shareBtn").onclick=shareInvite;
+$("#onlineShareBtn").onclick=shareInvite;
 (function(){const q=new URLSearchParams(location.search).get("room");
   if(q){$("#joinCode").value=q.toUpperCase();
-    say("קיבלת הזמנה! פתח הגדרות ⚙️ והצטרף 👥");}})();
+    mode="online";saveSettings();syncButtons();
+    $("#onlinePanel").classList.remove("hidden");$("#diffBlock").classList.add("hidden");
+    setTimeout(()=>joinRoom(q),300);}})();
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){$("#voiceBtn").classList.remove("hidden");
   $("#voiceBtn").onclick=()=>{const r=new SR();r.lang="he-IL";r.interimResults=false;
@@ -1349,7 +1409,8 @@ $$("#modes [data-mode]").forEach(b=>b.onclick=()=>{
   $("#diffBlock").classList.toggle("hidden",mode!=="cpu");
   if(mode!=="online")$("#chatPanel").classList.add("hidden");
   reset(false);
-  if(mode!=="online")openSettings(false);
+  if(mode==="online"){hostRoom();}
+  else{hideOnlineBanner();openSettings(false);}
 });
 $$("[data-size]").forEach(b=>b.onclick=()=>{size=+b.dataset.size;clampRun();saveSettings();syncButtons();reset();});
 $$("[data-run]").forEach(b=>b.onclick=()=>{run=+b.dataset.run;saveSettings();syncButtons();reset();});
@@ -1474,6 +1535,7 @@ $("#fastBtn").classList.toggle("on",fastMode);
 $$("#themeRow [data-theme]").forEach(x=>x.classList.toggle("on",x.dataset.theme===soundTheme));
 renderRecords();renderDaily();syncButtons();renderProfile();reset(false);saveSettings();
 say("שלום! גע ביצור צף להופעה מוזיקלית 🎶, 🎲 לעולם חדש של העונה");
+if(mode==="online"&&!new URLSearchParams(location.search).get("room"))hostRoom();
 </script>
 </body>
 </html>
