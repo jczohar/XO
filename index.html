@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>XO-Zohar גרסה 25-12-2026 - 11</title>
-<!-- VERSION: XO-Zohar גרסה 25-12-2026 - 11 | בכל עדכון: עדכן תאריך שינוי אחרון (DD-MM-YYYY), הגדל nn באחד, ועדכן CACHE ב-sw.js לאותו מספר. -->
+<title>XO-Zohar גרסה 25-12-2026 - 12</title>
+<!-- VERSION: XO-Zohar גרסה 25-12-2026 - 12 | בכל עדכון: עדכן תאריך שינוי אחרון (DD-MM-YYYY), הגדל nn באחד, ועדכן CACHE ב-sw.js לאותו מספר. -->
 <meta name="theme-color" content="#0b1026">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -92,9 +92,8 @@ button:disabled{opacity:.35}
 button:active{transform:scale(.95)}
 #settingsBtn{background:#ffb703;color:#231900;font-size:16px;padding:10px 18px;position:relative;z-index:7;pointer-events:auto;justify-self:center}
 #worldName{text-align:center;font-size:13px;font-weight:700;opacity:.95;text-shadow:0 1px 6px #000;margin-top:2px;height:20px;line-height:20px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#status{text-align:center;font-size:19px;font-weight:800;height:28px;line-height:28px;margin:2px 0;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-shadow:0 2px 10px #000c}
 #boardZone{flex:1;min-height:0;width:100%;display:grid;place-items:center}
-#board{display:grid;grid-auto-rows:1fr;gap:7px;width:min(96vw,560px,calc(100svh - 318px));aspect-ratio:1;perspective:900px;flex:none;container-type:inline-size}
+#board{display:grid;grid-auto-rows:1fr;gap:7px;width:min(96vw,560px,calc(100svh - 286px));aspect-ratio:1;perspective:900px;flex:none;container-type:inline-size}
 .cell{min-width:0;min-height:0;border-radius:16px;background:linear-gradient(150deg,#ffffff30,#ffffff12);font-size:11cqw;
  font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;
  box-shadow:inset 0 0 0 2px #ffffff40,0 10px 18px #0006,inset 0 -8px 14px #0003;transform:rotateX(4deg);transition:transform .12s}
@@ -178,6 +177,11 @@ td,th{padding:5px 6px;border-bottom:1px solid #ffffff2a;text-align:center}
 .pSide .pSym{font-weight:900}
 .pInfo{display:flex;flex-direction:column;align-items:center;line-height:1.15;min-width:0}
 .pScore{color:#ffe600;font-weight:900;font-size:19px;text-shadow:0 1px 6px #000,0 0 10px #ffe60066}
+.pSide{position:relative;transition:box-shadow .25s,background .25s}
+.pSide.turnOn{background:#ffb70333;box-shadow:inset 0 0 0 2.5px #ffb703,0 0 18px #ffb70388}
+.turnMark{position:absolute;z-index:3;left:50%;bottom:-16px;transform:translateX(-50%);font-size:15px;line-height:1;color:#ffb703;text-shadow:0 0 10px #ffb703,0 2px 4px #000;opacity:0;pointer-events:none;transition:opacity .2s}
+.pSide.turnOn .turnMark{opacity:1;animation:turnBounce .7s ease infinite alternate}
+@keyframes turnBounce{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(3px)}}
 .avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2.5px solid #ffb703;background:#ffffff2a;flex:none}
 .avatar.emoji{display:flex;align-items:center;justify-content:center;font-size:24px}
 #vsBadge{font-weight:900;font-size:14px;background:#ff4757;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px #0008;flex:none}
@@ -234,9 +238,8 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
 .beam{position:absolute;top:-10dvh;width:120px;height:130dvh;pointer-events:none;opacity:.5;transform-origin:top center;
  background:linear-gradient(180deg,#ffffffcc,#ffffff00 75%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);animation:beamSwing 2.6s ease-in-out infinite alternate}
 @keyframes beamSwing{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
-@media (max-height:720px){#charFace{font-size:38px}#charBubble{display:none}.cubeWrap{width:38px;height:38px}.avatar{width:34px;height:34px}#status{font-size:17px}.topbar button{padding:6px 10px}}
-@media (max-height:560px){.topbar{height:38px}#worldName{display:none}#status{height:24px;line-height:24px;font-size:16px}
- #roundInfo{display:none}#playerBar{height:42px}.avatar{width:30px;height:30px}.pScore{font-size:16px}
+@media (max-height:720px){#charFace{font-size:38px}#charBubble{display:none}.cubeWrap{width:38px;height:38px}.avatar{width:34px;height:34px}.topbar button{padding:6px 10px}}
+@media (max-height:560px){.topbar{height:38px}#worldName{display:none}#playerBar{height:42px}.avatar{width:30px;height:30px}.pScore{font-size:16px}
  .actionRow{height:54px;margin-top:4px}#newBtn.bigNew{padding:10px 18px;font-size:20px}
  #chatPanel{height:64px;padding:6px}#chatlog{display:none}#chatPanel .chatRow:last-child{display:none}#character{display:none}.cubeWrap{display:none}}
 @media (max-height:420px){#playerBar{display:none}}
@@ -253,7 +256,7 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
 
 <div class="wrap">
  <div class="topbar">
-  <h1 dir="auto">XO-<span class="zohar">Zohar</span> <span class="verSmall">גרסה 25-12-2026 - 11</span></h1>
+  <h1 dir="auto">XO-<span class="zohar">Zohar</span> <span class="verSmall">גרסה 25-12-2026 - 12</span></h1>
   <button id="settingsBtn">⚙️ הגדרות</button>
   <div class="topActions">
    <button id="worldBtn" title="עולם חדש">🎲</button>
@@ -263,12 +266,11 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
  <div id="worldName"></div>
 
  <div id="game">
-  <div id="status"></div>
   <div id="roundInfo"></div>
   <div id="playerBar">
-   <div class="pSide"><span id="meAvatar"></span><span class="pInfo"><span class="pName" id="meNameLbl">אני</span><span class="pScore" id="meScore">0</span></span><span class="pSym" id="meSymLbl">X</span></div>
+   <div class="pSide" id="meSide"><span id="meAvatar"></span><span class="pInfo"><span class="pName" id="meNameLbl">אני</span><span class="pScore" id="meScore">0</span></span><span class="pSym" id="meSymLbl">X</span><span class="turnMark" aria-hidden="true">▼</span></div>
    <div id="vsBadge">VS</div>
-   <div class="pSide"><span id="oppAvatar"></span><span class="pInfo"><span class="pName" id="oppNameLbl">יריב</span><span class="pScore" id="oppScore">0</span></span><span class="pSym" id="oppSymLbl">O</span></div>
+   <div class="pSide" id="oppSide"><span id="oppAvatar"></span><span class="pInfo"><span class="pName" id="oppNameLbl">יריב</span><span class="pScore" id="oppScore">0</span></span><span class="pSym" id="oppSymLbl">O</span><span class="turnMark" aria-hidden="true">▼</span></div>
   </div>
   <div id="timerWrap"><div id="timerBar"></div></div>
   <div id="boardZone"><div id="board"></div></div>
@@ -401,7 +403,7 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
   <br><b>אונליין:</b> בסיבוב הראשון <b>המארח (פותח החדר) הוא X ומתחיל</b>, והחבר שהצטרף הוא O.
   בכל סיבוב חדש הסמלים <b>מתחלפים</b>: מי שהיה O הופך ל־X ומתחיל, ולהפך — ככה המתחיל מתחלף בתורו ושניכם מתחילים לסירוגין.
   <br><b>מול המחשב ובשניים במכשיר:</b> אותו כלל — הסמלים מתחלפים בכל סיבוב חדש. בחירת X/O בהגדרות קובעת רק את הסיבוב הראשון.
-  <br>מעל הלוח תמיד כתוב מי X, מי O ומי מתחיל את הסיבוב.
+  <br>מעל הלוח כתוב מספר הסיבוב ומי מתחיל/ה, וסימן ▼ זוהר מתחת לשם מראה של מי התור עכשיו.
  </div>
 
  <h3>👥 איך מזמינים חבר למשחק?</h3>
@@ -445,7 +447,7 @@ label.fileBtn{display:block;text-align:center;border-radius:999px;padding:11px 8
 </aside>
 
 <script>
-const VERSION="XO-Zohar גרסה 25-12-2026 - 11"; // VERSION: update date + increment nn on every change; keep sw.js CACHE in sync.
+const VERSION="XO-Zohar גרסה 25-12-2026 - 12"; // VERSION: update date + increment nn on every change; keep sw.js CACHE in sync.
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let mode="cpu", size=5, run=4, diff="medium", mySym="X", sound=true;
@@ -490,11 +492,20 @@ function renderProfile(){
   $("#photoRemoveBtn").disabled=!profile.photo;
 }
 
+let statusMsg="";
 function renderRoundInfo(){
   const el=$("#roundInfo");if(!el)return;
+  if(statusMsg){el.textContent=statusMsg;return;}
   const me=profile.name||"אני", opp=opponent||"יריב";
-  const starter=mySym==="X"?`${me} מתחיל/ה`:`${opp} מתחיל/ה`;
-  el.textContent=`סיבוב ${roundIndex+1} · ${me}: ${mySym} · ${opp}: ${oppSym()} · ${starter}`;
+  const starter=mySym==="X"?me:opp;
+  el.textContent=`סיבוב ${roundIndex+1} - ${starter} מתחיל/ה`;
+}
+function renderTurnMark(){
+  const active=!over&&(mode!=="online"||onlineReady);
+  const meOn=active&&turn===mySym, oppOn=active&&turn!==mySym;
+  const me=$("#meSide"),opp=$("#oppSide");
+  if(me)me.classList.toggle("turnOn",meOn);
+  if(opp)opp.classList.toggle("turnOn",oppOn);
 }
 function canHint(){
   return !over&&hintsLeft>0&&board.some(v=>!v)
@@ -517,7 +528,7 @@ function updateControls(){
   hb.disabled=!canHint();
   ub.disabled=!canUndo();
   hb.textContent=`רמז 💡 (${hintsLeft})`;
-  renderRoundInfo();
+  renderRoundInfo();renderTurnMark();
 }
 function resizePhoto(file,maxSize,quality){
   return new Promise((resolve,reject)=>{
@@ -831,8 +842,8 @@ applyCellStyle();
 let lastFit={w:0,h:0,side:0,chat:false};
 function chromeReserve(chatOpen){
   const short=innerHeight<=560;
-  /* topbar+world+status+round+player+timer+actions+padding+margins (fixed CSS heights) */
-  let r=innerHeight<=420?158:short?204:318;
+  /* topbar+world+round+player+timer+actions+padding+margins (fixed CSS heights) */
+  let r=innerHeight<=420?152:short?198:286;
   if(chatOpen)r+=short?72:146;
   return r;}
 function fitLayout(force=false){
@@ -920,14 +931,10 @@ function newRound(){
   say(mySym==="X"?"סיבוב חדש — אתה X ומתחיל! ♟️":"סיבוב חדש — היריב X ומתחיל ♟️");
 }
 function status(msg){
-  if(msg){$("#status").textContent=msg;return;}
-  if(over)return;
-  if(mode==="online"&&!onlineReady){$("#status").textContent="ממתין לחבר… פתח הגדרות ⚙️";return;}
-  const mine = mode==="local" || turn===mySym;
-  $("#status").textContent = mode==="local"
-    ? `תור ${turn===mySym?(profile.name||"שחקן 1"):"שחקן שני"} (${turn})`
-    : mine?`תורך (${turn})`:`תור היריב (${turn})`;
-  updateControls();
+  if(msg){statusMsg=msg;renderRoundInfo();renderTurnMark();return;}
+  statusMsg=(mode==="online"&&!onlineReady)?"ממתין לחבר… פתח הגדרות ⚙️":"";
+  renderRoundInfo();renderTurnMark();
+  if(!over)updateControls();
 }
 function threatCells(){
   if(over||mode==="local")return[];
@@ -1113,7 +1120,7 @@ function setupConn(c){
       oppPhoto=(typeof d.photo==="string"&&d.photo.startsWith("data:image/")&&d.photo.length<60000)?d.photo:"";
       if(!isHost){size=d.size;run=d.run;roundIndex=0;mySym="O";syncButtons();}
       opponent=oppName;reset(false);
-      status(isHost?`משחק מול ${oppName} — אתה X ומתחיל`:`משחק מול ${oppName} — ${oppName} X ומתחיל`);
+      status();
       say(`שלום ${oppName}! 👋`);}
     if(d.t==="move")play(d.i,true);
     if(d.t==="reset"){
@@ -1163,7 +1170,7 @@ $("#joinBtn").onclick=()=>{
 $("#shareBtn").onclick=async()=>{
   const link=location.origin+location.pathname+"?room="+currentCode;
   const text=`בוא נשחק X O! 🎲 פתח את הקישור, היכנס להגדרות ⚙️ ← אונליין עם חבר ← הקלד קוד ${currentCode} ולחץ הצטרף.\n${link}`;
-  try{if(navigator.share)await navigator.share({title:"XO-Zohar גרסה 25-12-2026 - 11",text,url:link});
+  try{if(navigator.share)await navigator.share({title:"XO-Zohar גרסה 25-12-2026 - 12",text,url:link});
       else{await navigator.clipboard.writeText(text);say("ההזמנה הועתקה 📤");}}
   catch(e){}};
 (function(){const q=new URLSearchParams(location.search).get("room");
